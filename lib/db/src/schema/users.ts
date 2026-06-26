@@ -10,6 +10,7 @@ export const usersTable = pgTable("users", {
   passwordHash: text("password_hash").notNull(),
   role: userRoleEnum("role").notNull().default("customer"),
   discordUsername: text("discord_username"),
+  discordUserId: text("discord_user_id"),
   createdAt: timestamp("created_at").notNull().defaultNow(),
 });
 
