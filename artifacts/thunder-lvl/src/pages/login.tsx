@@ -4,6 +4,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import * as z from "zod";
 import { Zap, Globe } from "lucide-react";
+import { motion, AnimatePresence } from "framer-motion";
 
 import { Button } from "@/components/ui/button";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
@@ -52,83 +53,135 @@ export function Login() {
   }
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-background relative overflow-hidden">
+    <div className="min-h-screen flex items-center justify-center bg-[#08080f] grid-bg relative overflow-hidden">
       {/* Background Effects */}
-      <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-primary/20 blur-[120px] rounded-full pointer-events-none"></div>
-      <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-accent/10 blur-[120px] rounded-full pointer-events-none"></div>
+      <div className="absolute top-0 left-0 w-[500px] h-[500px] bg-purple-600/10 blur-[150px] rounded-full pointer-events-none"></div>
+      <div className="absolute bottom-0 right-0 w-[500px] h-[500px] bg-amber-500/10 blur-[150px] rounded-full pointer-events-none"></div>
       
-      <div className="absolute top-6 right-6">
-        <Button variant="ghost" size="sm" className="text-muted-foreground">
+      <div className="absolute top-6 right-6 z-20">
+        <Button variant="ghost" size="sm" className="text-muted-foreground hover:text-white">
           <Globe className="h-4 w-4 ml-2" />
           العربية / EN
         </Button>
       </div>
 
-      <div className="w-full max-w-md p-8 relative z-10">
+      <motion.div 
+        className="w-full max-w-[420px] p-8 relative z-10"
+        style={{ animation: 'float 6s ease-in-out infinite' }}
+      >
         <div className="flex flex-col items-center mb-8">
-          <div className="h-16 w-16 rounded-2xl bg-gradient-to-br from-primary to-accent flex items-center justify-center shadow-[0_0_30px_rgba(124,58,237,0.5)] mb-4 animate-in zoom-in duration-500">
+          <motion.div 
+            className="h-16 w-16 rounded-2xl bg-gradient-to-br from-purple-600 to-amber-500 flex items-center justify-center mb-4"
+            animate={{ boxShadow: ["0 0 20px rgba(124,58,237,0.5)", "0 0 40px rgba(245,158,11,0.6)", "0 0 20px rgba(124,58,237,0.5)"] }}
+            transition={{ duration: 3, repeat: Infinity }}
+          >
             <Zap className="text-white h-8 w-8" />
-          </div>
-          <h1 className="text-3xl font-black text-white tracking-tight">THUNDER LVL</h1>
-          <p className="text-muted-foreground mt-1 font-medium text-sm">بوابة البوستنج الاحترافية</p>
+          </motion.div>
+          <h1 className="text-3xl font-black text-amber-500 tracking-[0.2em] uppercase">THUNDER LVL</h1>
+          <p className="text-muted-foreground mt-2 font-medium text-sm">بوابة البوستنج الاحترافية</p>
         </div>
 
-        <div className="bg-card/50 backdrop-blur-xl border border-white/10 rounded-2xl p-8 shadow-2xl animate-in fade-in slide-in-from-bottom-8 duration-500">
+        <motion.div 
+          initial={{ opacity: 0, y: 40, scale: 0.97 }} 
+          animate={{ opacity: 1, y: 0, scale: 1 }} 
+          transition={{ duration: 0.6, ease: "easeOut" }}
+          className="bg-[#0d0d18]/80 backdrop-blur-xl border border-amber-500/20 rounded-2xl p-8 glow-gold"
+        >
           <Form {...form}>
             <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-5">
-              <FormField
-                control={form.control}
-                name="username"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel className="text-white/80">اسم المستخدم</FormLabel>
-                    <FormControl>
-                      <Input placeholder="أدخل اسم المستخدم" className="bg-black/50 border-white/10 focus-visible:ring-primary h-12" {...field} />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-              <FormField
-                control={form.control}
-                name="password"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel className="text-white/80">كلمة المرور</FormLabel>
-                    <FormControl>
-                      <Input type="password" placeholder="أدخل كلمة المرور" className="bg-black/50 border-white/10 focus-visible:ring-primary h-12" {...field} />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-              <Button 
-                type="submit" 
-                className="w-full h-12 text-md font-bold bg-gradient-to-r from-primary to-primary/80 hover:from-primary/90 hover:to-primary text-white shadow-[0_0_20px_rgba(124,58,237,0.4)] transition-all hover:scale-[1.02]"
-                disabled={loginMutation.isPending}
-              >
-                {loginMutation.isPending ? "جاري الدخول..." : "تسجيل الدخول"}
-              </Button>
+              <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.1 }}>
+                <FormField
+                  control={form.control}
+                  name="username"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel className="text-amber-400/80 tracking-widest text-xs uppercase">اسم المستخدم</FormLabel>
+                      <FormControl>
+                        <Input placeholder="أدخل اسم المستخدم" className="bg-black/60 border-amber-900/30 focus-visible:border-amber-500/50 focus-visible:ring-amber-500/20 h-12 rounded-xl text-white placeholder:text-muted-foreground/50" {...field} />
+                      </FormControl>
+                      <FormMessage className="text-red-400" />
+                    </FormItem>
+                  )}
+                />
+              </motion.div>
+              <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.2 }}>
+                <FormField
+                  control={form.control}
+                  name="password"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel className="text-amber-400/80 tracking-widest text-xs uppercase">كلمة المرور</FormLabel>
+                      <FormControl>
+                        <Input type="password" placeholder="أدخل كلمة المرور" className="bg-black/60 border-amber-900/30 focus-visible:border-amber-500/50 focus-visible:ring-amber-500/20 h-12 rounded-xl text-white placeholder:text-muted-foreground/50" {...field} />
+                      </FormControl>
+                      <FormMessage className="text-red-400" />
+                    </FormItem>
+                  )}
+                />
+              </motion.div>
+              <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.3 }}>
+                <Button 
+                  type="submit" 
+                  className="w-full h-12 text-md font-bold bg-gradient-to-r from-amber-500 to-amber-600 text-black shimmer-btn rounded-xl shadow-[0_0_20px_rgba(245,158,11,0.3)] transition-all hover:scale-[1.02]"
+                  disabled={loginMutation.isPending}
+                >
+                  <AnimatePresence mode="wait">
+                    {loginMutation.isPending ? (
+                      <motion.div
+                        key="loading"
+                        initial={{ opacity: 0 }}
+                        animate={{ opacity: 1 }}
+                        exit={{ opacity: 0 }}
+                        className="flex items-center justify-center"
+                      >
+                        <div className="w-5 h-5 border-2 border-black/30 border-t-black rounded-full animate-spin"></div>
+                      </motion.div>
+                    ) : (
+                      <motion.span
+                        key="text"
+                        initial={{ opacity: 0 }}
+                        animate={{ opacity: 1 }}
+                        exit={{ opacity: 0 }}
+                      >
+                        تسجيل الدخول
+                      </motion.span>
+                    )}
+                  </AnimatePresence>
+                </Button>
+              </motion.div>
             </form>
           </Form>
 
-          <div className="mt-8 text-center text-sm">
+          <motion.div 
+            initial={{ opacity: 0 }} 
+            animate={{ opacity: 1 }} 
+            transition={{ delay: 0.4 }}
+            className="mt-8 text-center text-sm"
+          >
             <p className="text-muted-foreground">
               ليس لديك حساب؟{" "}
-              <Link href="/register" className="text-primary font-bold hover:underline">
+              <Link href="/register" className="text-amber-500 font-bold hover:text-amber-400 transition-colors uppercase tracking-wide text-xs ml-1">
                 سجل الآن
               </Link>
             </p>
-          </div>
-        </div>
+          </motion.div>
+        </motion.div>
 
-        <div className="mt-12 text-center">
+        <motion.div 
+          initial={{ opacity: 0 }} 
+          animate={{ opacity: 1 }} 
+          transition={{ delay: 0.5 }}
+          className="mt-12 text-center"
+        >
           <a href="#" className="text-muted-foreground/60 hover:text-white transition-colors text-sm font-medium flex items-center justify-center gap-2">
-            <span className="w-2 h-2 rounded-full bg-[#5865F2]"></span>
+            <span className="relative flex h-2.5 w-2.5">
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#5865F2] opacity-75"></span>
+              <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#5865F2]"></span>
+            </span>
             انضم لمجتمعنا على ديسكورد
           </a>
-        </div>
-      </div>
+        </motion.div>
+      </motion.div>
     </div>
   );
 }
