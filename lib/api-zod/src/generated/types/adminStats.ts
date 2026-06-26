@@ -13,4 +13,5 @@ export interface AdminStats {
   activeOrders: number;
   completedOrders: number;
   totalRevenue: number;
+  pendingPayments: number;
 }

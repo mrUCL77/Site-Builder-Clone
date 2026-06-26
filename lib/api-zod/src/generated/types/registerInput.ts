@@ -11,4 +11,6 @@ export interface RegisterInput {
   password: string;
   /** @nullable */
   discordUsername?: string | null;
+  /** @nullable */
+  discordUserId?: string | null;
 }

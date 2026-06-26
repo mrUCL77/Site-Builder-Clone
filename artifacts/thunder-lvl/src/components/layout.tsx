@@ -6,6 +6,7 @@ import { useAuth } from "@/lib/auth";
 import { useLogout } from "@workspace/api-client-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+import { ChatWidget } from "@/components/chat-widget";
 
 export function AppLayout({ children }: { children: React.ReactNode }) {
   const [location, setLocation] = useLocation();
@@ -190,6 +191,9 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
             </AnimatePresence>
           </div>
         </div>
+
+        {/* Chat Widget — only for customers */}
+        {user?.role === "customer" && <ChatWidget />}
       </main>
     </div>
   );

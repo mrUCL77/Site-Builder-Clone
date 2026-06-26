@@ -27,6 +27,8 @@ export interface RegisterInput {
   password: string;
   /** @nullable */
   discordUsername?: string | null;
+  /** @nullable */
+  discordUserId?: string | null;
 }
 
 export type UserRole = typeof UserRole[keyof typeof UserRole];
@@ -44,6 +46,8 @@ export interface User {
   role: UserRole;
   /** @nullable */
   discordUsername?: string | null;
+  /** @nullable */
+  discordUserId?: string | null;
   createdAt: string;
 }
 
@@ -73,34 +77,18 @@ export interface OrderInput {
   gameUsername: string;
   /** @nullable */
   notes?: string | null;
+  /** @nullable */
+  paymentMethod?: string | null;
 }
 
-export type OrderStatus = typeof OrderStatus[keyof typeof OrderStatus];
+export interface PaymentSubmission {
+  paymentMethod: string;
+  paymentProof: string;
+}
 
-
-export const OrderStatus = {
-  pending: 'pending',
-  in_progress: 'in_progress',
-  completed: 'completed',
-  cancelled: 'cancelled',
-} as const;
-
-export interface Order {
-  id: number;
-  userId: number;
-  serviceId: number;
-  service: Service;
-  status: OrderStatus;
+export interface PaymentConfirmation {
   /** @nullable */
-  currentRank?: string | null;
-  /** @nullable */
-  targetRank?: string | null;
-  gameUsername: string;
-  /** @nullable */
-  notes?: string | null;
-  totalPrice: number;
-  createdAt: string;
-  updatedAt: string;
+  accountDetails?: string | null;
 }
 
 export type OrderStatusUpdateStatus = typeof OrderStatusUpdateStatus[keyof typeof OrderStatusUpdateStatus];
@@ -115,6 +103,52 @@ export const OrderStatusUpdateStatus = {
 
 export interface OrderStatusUpdate {
   status: OrderStatusUpdateStatus;
+  /** @nullable */
+  accountDetails?: string | null;
+}
+
+export type OrderStatus = typeof OrderStatus[keyof typeof OrderStatus];
+
+
+export const OrderStatus = {
+  pending: 'pending',
+  in_progress: 'in_progress',
+  completed: 'completed',
+  cancelled: 'cancelled',
+} as const;
+
+export type OrderPaymentStatus = typeof OrderPaymentStatus[keyof typeof OrderPaymentStatus];
+
+
+export const OrderPaymentStatus = {
+  unpaid: 'unpaid',
+  pending_verification: 'pending_verification',
+  paid: 'paid',
+} as const;
+
+export interface Order {
+  id: number;
+  userId: number;
+  serviceId: number;
+  service: Service;
+  status: OrderStatus;
+  paymentStatus: OrderPaymentStatus;
+  /** @nullable */
+  paymentMethod?: string | null;
+  /** @nullable */
+  paymentProof?: string | null;
+  /** @nullable */
+  accountDetails?: string | null;
+  /** @nullable */
+  currentRank?: string | null;
+  /** @nullable */
+  targetRank?: string | null;
+  gameUsername: string;
+  /** @nullable */
+  notes?: string | null;
+  totalPrice: number;
+  createdAt: string;
+  updatedAt: string;
 }
 
 export interface DashboardStats {
@@ -131,5 +165,46 @@ export interface AdminStats {
   activeOrders: number;
   completedOrders: number;
   totalRevenue: number;
+  pendingPayments: number;
+}
+
+export interface ChatMessage {
+  id: number;
+  conversationId: number;
+  /** @nullable */
+  senderId?: number | null;
+  content: string;
+  isFromBot: boolean;
+  isFromAdmin: boolean;
+  createdAt: string;
+}
+
+export interface ChatMessageInput {
+  content: string;
+}
+
+export interface ChatMessagePair {
+  userMessage: ChatMessage;
+  botReply: ChatMessage;
+}
+
+export interface Conversation {
+  id: number;
+  userId: number;
+  isResolved: boolean;
+  lastMessageAt: string;
+  createdAt: string;
+}
+
+export interface ConversationWithUser {
+  id: number;
+  userId: number;
+  username: string;
+  isResolved: boolean;
+  lastMessageAt: string;
+  unreadCount: number;
+  /** @nullable */
+  lastMessage?: string | null;
+  createdAt: string;
 }
 

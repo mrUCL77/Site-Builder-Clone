@@ -8,6 +8,11 @@
 
 export * from './adminStats';
 export * from './authResponse';
+export * from './chatMessage';
+export * from './chatMessageInput';
+export * from './chatMessagePair';
+export * from './conversation';
+export * from './conversationWithUser';
 export * from './dashboardStats';
 export * from './errorResponse';
 export * from './healthStatus';
@@ -15,9 +20,12 @@ export * from './loginInput';
 export * from './messageResponse';
 export * from './order';
 export * from './orderInput';
+export * from './orderPaymentStatus';
 export * from './orderStatus';
 export * from './orderStatusUpdate';
 export * from './orderStatusUpdateStatus';
+export * from './paymentConfirmation';
+export * from './paymentSubmission';
 export * from './registerInput';
 export * from './service';
 export * from './user';

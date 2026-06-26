@@ -9,4 +9,6 @@ import type { OrderStatusUpdateStatus } from './orderStatusUpdateStatus';
 
 export interface OrderStatusUpdate {
   status: OrderStatusUpdateStatus;
+  /** @nullable */
+  accountDetails?: string | null;
 }

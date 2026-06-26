@@ -15,4 +15,6 @@ export interface OrderInput {
   gameUsername: string;
   /** @nullable */
   notes?: string | null;
+  /** @nullable */
+  paymentMethod?: string | null;
 }

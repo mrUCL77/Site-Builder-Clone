@@ -30,6 +30,7 @@ export const LoginResponse = zod.object({
   "username": zod.string(),
   "role": zod.enum(['customer', 'admin', 'booster']),
   "discordUsername": zod.string().nullish(),
+  "discordUserId": zod.string().nullish(),
   "createdAt": zod.string()
 }),
   "token": zod.string()
@@ -42,7 +43,8 @@ export const LoginResponse = zod.object({
 export const RegisterBody = zod.object({
   "username": zod.string(),
   "password": zod.string(),
-  "discordUsername": zod.string().nullish()
+  "discordUsername": zod.string().nullish(),
+  "discordUserId": zod.string().nullish()
 })
 
 export const RegisterResponse = zod.object({
@@ -51,6 +53,7 @@ export const RegisterResponse = zod.object({
   "username": zod.string(),
   "role": zod.enum(['customer', 'admin', 'booster']),
   "discordUsername": zod.string().nullish(),
+  "discordUserId": zod.string().nullish(),
   "createdAt": zod.string()
 }),
   "token": zod.string()
@@ -73,6 +76,7 @@ export const GetMeResponse = zod.object({
   "username": zod.string(),
   "role": zod.enum(['customer', 'admin', 'booster']),
   "discordUsername": zod.string().nullish(),
+  "discordUserId": zod.string().nullish(),
   "createdAt": zod.string()
 })
 
@@ -130,6 +134,10 @@ export const ListOrdersResponseItem = zod.object({
   "isActive": zod.boolean()
 }),
   "status": zod.enum(['pending', 'in_progress', 'completed', 'cancelled']),
+  "paymentStatus": zod.enum(['unpaid', 'pending_verification', 'paid']),
+  "paymentMethod": zod.string().nullish(),
+  "paymentProof": zod.string().nullish(),
+  "accountDetails": zod.string().nullish(),
   "currentRank": zod.string().nullish(),
   "targetRank": zod.string().nullish(),
   "gameUsername": zod.string(),
@@ -149,7 +157,8 @@ export const CreateOrderBody = zod.object({
   "currentRank": zod.string().nullish(),
   "targetRank": zod.string().nullish(),
   "gameUsername": zod.string(),
-  "notes": zod.string().nullish()
+  "notes": zod.string().nullish(),
+  "paymentMethod": zod.string().nullish()
 })
 
 export const CreateOrderResponse = zod.object({
@@ -167,6 +176,10 @@ export const CreateOrderResponse = zod.object({
   "isActive": zod.boolean()
 }),
   "status": zod.enum(['pending', 'in_progress', 'completed', 'cancelled']),
+  "paymentStatus": zod.enum(['unpaid', 'pending_verification', 'paid']),
+  "paymentMethod": zod.string().nullish(),
+  "paymentProof": zod.string().nullish(),
+  "accountDetails": zod.string().nullish(),
   "currentRank": zod.string().nullish(),
   "targetRank": zod.string().nullish(),
   "gameUsername": zod.string(),
@@ -199,6 +212,51 @@ export const GetOrderResponse = zod.object({
   "isActive": zod.boolean()
 }),
   "status": zod.enum(['pending', 'in_progress', 'completed', 'cancelled']),
+  "paymentStatus": zod.enum(['unpaid', 'pending_verification', 'paid']),
+  "paymentMethod": zod.string().nullish(),
+  "paymentProof": zod.string().nullish(),
+  "accountDetails": zod.string().nullish(),
+  "currentRank": zod.string().nullish(),
+  "targetRank": zod.string().nullish(),
+  "gameUsername": zod.string(),
+  "notes": zod.string().nullish(),
+  "totalPrice": zod.number(),
+  "createdAt": zod.string(),
+  "updatedAt": zod.string()
+})
+
+
+/**
+ * @summary Submit payment proof for an order
+ */
+export const SubmitPaymentParams = zod.object({
+  "id": zod.coerce.number()
+})
+
+export const SubmitPaymentBody = zod.object({
+  "paymentMethod": zod.string(),
+  "paymentProof": zod.string()
+})
+
+export const SubmitPaymentResponse = zod.object({
+  "id": zod.number(),
+  "userId": zod.number(),
+  "serviceId": zod.number(),
+  "service": zod.object({
+  "id": zod.number(),
+  "game": zod.string(),
+  "name": zod.string(),
+  "description": zod.string(),
+  "price": zod.number(),
+  "currency": zod.string(),
+  "imageUrl": zod.string().nullish(),
+  "isActive": zod.boolean()
+}),
+  "status": zod.enum(['pending', 'in_progress', 'completed', 'cancelled']),
+  "paymentStatus": zod.enum(['unpaid', 'pending_verification', 'paid']),
+  "paymentMethod": zod.string().nullish(),
+  "paymentProof": zod.string().nullish(),
+  "accountDetails": zod.string().nullish(),
   "currentRank": zod.string().nullish(),
   "targetRank": zod.string().nullish(),
   "gameUsername": zod.string(),
@@ -221,6 +279,62 @@ export const GetDashboardStatsResponse = zod.object({
 
 
 /**
+ * @summary Get or create my conversation
+ */
+export const GetMyConversationResponse = zod.object({
+  "id": zod.number(),
+  "userId": zod.number(),
+  "isResolved": zod.boolean(),
+  "lastMessageAt": zod.string(),
+  "createdAt": zod.string()
+})
+
+
+/**
+ * @summary Get my chat messages
+ */
+export const GetChatMessagesResponseItem = zod.object({
+  "id": zod.number(),
+  "conversationId": zod.number(),
+  "senderId": zod.number().nullish(),
+  "content": zod.string(),
+  "isFromBot": zod.boolean(),
+  "isFromAdmin": zod.boolean(),
+  "createdAt": zod.string()
+})
+export const GetChatMessagesResponse = zod.array(GetChatMessagesResponseItem)
+
+
+/**
+ * @summary Send a chat message
+ */
+export const SendChatMessageBody = zod.object({
+  "content": zod.string()
+})
+
+export const SendChatMessageResponse = zod.object({
+  "userMessage": zod.object({
+  "id": zod.number(),
+  "conversationId": zod.number(),
+  "senderId": zod.number().nullish(),
+  "content": zod.string(),
+  "isFromBot": zod.boolean(),
+  "isFromAdmin": zod.boolean(),
+  "createdAt": zod.string()
+}),
+  "botReply": zod.object({
+  "id": zod.number(),
+  "conversationId": zod.number(),
+  "senderId": zod.number().nullish(),
+  "content": zod.string(),
+  "isFromBot": zod.boolean(),
+  "isFromAdmin": zod.boolean(),
+  "createdAt": zod.string()
+})
+})
+
+
+/**
  * @summary Admin list all orders
  */
 export const AdminListOrdersResponseItem = zod.object({
@@ -238,6 +352,10 @@ export const AdminListOrdersResponseItem = zod.object({
   "isActive": zod.boolean()
 }),
   "status": zod.enum(['pending', 'in_progress', 'completed', 'cancelled']),
+  "paymentStatus": zod.enum(['unpaid', 'pending_verification', 'paid']),
+  "paymentMethod": zod.string().nullish(),
+  "paymentProof": zod.string().nullish(),
+  "accountDetails": zod.string().nullish(),
   "currentRank": zod.string().nullish(),
   "targetRank": zod.string().nullish(),
   "gameUsername": zod.string(),
@@ -257,7 +375,8 @@ export const AdminUpdateOrderStatusParams = zod.object({
 })
 
 export const AdminUpdateOrderStatusBody = zod.object({
-  "status": zod.enum(['pending', 'in_progress', 'completed', 'cancelled'])
+  "status": zod.enum(['pending', 'in_progress', 'completed', 'cancelled']),
+  "accountDetails": zod.string().nullish()
 })
 
 export const AdminUpdateOrderStatusResponse = zod.object({
@@ -275,6 +394,50 @@ export const AdminUpdateOrderStatusResponse = zod.object({
   "isActive": zod.boolean()
 }),
   "status": zod.enum(['pending', 'in_progress', 'completed', 'cancelled']),
+  "paymentStatus": zod.enum(['unpaid', 'pending_verification', 'paid']),
+  "paymentMethod": zod.string().nullish(),
+  "paymentProof": zod.string().nullish(),
+  "accountDetails": zod.string().nullish(),
+  "currentRank": zod.string().nullish(),
+  "targetRank": zod.string().nullish(),
+  "gameUsername": zod.string(),
+  "notes": zod.string().nullish(),
+  "totalPrice": zod.number(),
+  "createdAt": zod.string(),
+  "updatedAt": zod.string()
+})
+
+
+/**
+ * @summary Admin confirm payment and optionally set account details
+ */
+export const AdminConfirmPaymentParams = zod.object({
+  "id": zod.coerce.number()
+})
+
+export const AdminConfirmPaymentBody = zod.object({
+  "accountDetails": zod.string().nullish()
+})
+
+export const AdminConfirmPaymentResponse = zod.object({
+  "id": zod.number(),
+  "userId": zod.number(),
+  "serviceId": zod.number(),
+  "service": zod.object({
+  "id": zod.number(),
+  "game": zod.string(),
+  "name": zod.string(),
+  "description": zod.string(),
+  "price": zod.number(),
+  "currency": zod.string(),
+  "imageUrl": zod.string().nullish(),
+  "isActive": zod.boolean()
+}),
+  "status": zod.enum(['pending', 'in_progress', 'completed', 'cancelled']),
+  "paymentStatus": zod.enum(['unpaid', 'pending_verification', 'paid']),
+  "paymentMethod": zod.string().nullish(),
+  "paymentProof": zod.string().nullish(),
+  "accountDetails": zod.string().nullish(),
   "currentRank": zod.string().nullish(),
   "targetRank": zod.string().nullish(),
   "gameUsername": zod.string(),
@@ -293,6 +456,7 @@ export const AdminListUsersResponseItem = zod.object({
   "username": zod.string(),
   "role": zod.enum(['customer', 'admin', 'booster']),
   "discordUsername": zod.string().nullish(),
+  "discordUserId": zod.string().nullish(),
   "createdAt": zod.string()
 })
 export const AdminListUsersResponse = zod.array(AdminListUsersResponseItem)
@@ -307,7 +471,77 @@ export const AdminGetStatsResponse = zod.object({
   "pendingOrders": zod.number(),
   "activeOrders": zod.number(),
   "completedOrders": zod.number(),
-  "totalRevenue": zod.number()
+  "totalRevenue": zod.number(),
+  "pendingPayments": zod.number()
+})
+
+
+/**
+ * @summary Admin list all conversations
+ */
+export const AdminListConversationsResponseItem = zod.object({
+  "id": zod.number(),
+  "userId": zod.number(),
+  "username": zod.string(),
+  "isResolved": zod.boolean(),
+  "lastMessageAt": zod.string(),
+  "unreadCount": zod.number(),
+  "lastMessage": zod.string().nullish(),
+  "createdAt": zod.string()
+})
+export const AdminListConversationsResponse = zod.array(AdminListConversationsResponseItem)
+
+
+/**
+ * @summary Admin get messages for a conversation
+ */
+export const AdminGetConversationMessagesParams = zod.object({
+  "id": zod.coerce.number()
+})
+
+export const AdminGetConversationMessagesResponseItem = zod.object({
+  "id": zod.number(),
+  "conversationId": zod.number(),
+  "senderId": zod.number().nullish(),
+  "content": zod.string(),
+  "isFromBot": zod.boolean(),
+  "isFromAdmin": zod.boolean(),
+  "createdAt": zod.string()
+})
+export const AdminGetConversationMessagesResponse = zod.array(AdminGetConversationMessagesResponseItem)
+
+
+/**
+ * @summary Admin reply to a conversation
+ */
+export const AdminReplyToConversationParams = zod.object({
+  "id": zod.coerce.number()
+})
+
+export const AdminReplyToConversationBody = zod.object({
+  "content": zod.string()
+})
+
+export const AdminReplyToConversationResponse = zod.object({
+  "id": zod.number(),
+  "conversationId": zod.number(),
+  "senderId": zod.number().nullish(),
+  "content": zod.string(),
+  "isFromBot": zod.boolean(),
+  "isFromAdmin": zod.boolean(),
+  "createdAt": zod.string()
+})
+
+
+/**
+ * @summary Admin resolve a conversation
+ */
+export const AdminResolveConversationParams = zod.object({
+  "id": zod.coerce.number()
+})
+
+export const AdminResolveConversationResponse = zod.object({
+  "message": zod.string()
 })
 
 

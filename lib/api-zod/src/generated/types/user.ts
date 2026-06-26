@@ -13,5 +13,7 @@ export interface User {
   role: UserRole;
   /** @nullable */
   discordUsername?: string | null;
+  /** @nullable */
+  discordUserId?: string | null;
   createdAt: string;
 }

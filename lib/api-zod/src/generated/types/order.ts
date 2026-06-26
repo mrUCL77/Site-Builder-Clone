@@ -5,6 +5,7 @@
  * THUNDER LVL Boosting Portal API
  * OpenAPI spec version: 0.1.0
  */
+import type { OrderPaymentStatus } from './orderPaymentStatus';
 import type { OrderStatus } from './orderStatus';
 import type { Service } from './service';
 
@@ -14,6 +15,13 @@ export interface Order {
   serviceId: number;
   service: Service;
   status: OrderStatus;
+  paymentStatus: OrderPaymentStatus;
+  /** @nullable */
+  paymentMethod?: string | null;
+  /** @nullable */
+  paymentProof?: string | null;
+  /** @nullable */
+  accountDetails?: string | null;
   /** @nullable */
   currentRank?: string | null;
   /** @nullable */

@@ -8,17 +8,12 @@ servers:
     description: Base API path
 tags:
   - name: health
-    description: Health operations
   - name: auth
-    description: Authentication
   - name: services
-    description: Boosting services
   - name: orders
-    description: Customer orders
   - name: admin
-    description: Admin operations
   - name: dashboard
-    description: Dashboard stats
+  - name: chat
 
 paths:
   /healthz:
@@ -219,6 +214,37 @@ paths:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
 
+  /orders/{id}/payment:
+    post:
+      operationId: submitPayment
+      tags: [orders]
+      summary: Submit payment proof for an order
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/PaymentSubmission"
+      responses:
+        "200":
+          description: Payment submitted
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Order"
+        "400":
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
   /dashboard/stats:
     get:
       operationId: getDashboardStats
@@ -231,6 +257,51 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/DashboardStats"
+
+  /chat/conversation:
+    get:
+      operationId: getMyConversation
+      tags: [chat]
+      summary: Get or create my conversation
+      responses:
+        "200":
+          description: Conversation
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Conversation"
+
+  /chat/messages:
+    get:
+      operationId: getChatMessages
+      tags: [chat]
+      summary: Get my chat messages
+      responses:
+        "200":
+          description: Messages
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/ChatMessage"
+    post:
+      operationId: sendChatMessage
+      tags: [chat]
+      summary: Send a chat message
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ChatMessageInput"
+      responses:
+        "201":
+          description: Message sent with bot reply
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ChatMessagePair"
 
   /admin/orders:
     get:
@@ -278,6 +349,37 @@ paths:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
 
+  /admin/orders/{id}/payment-confirm:
+    patch:
+      operationId: adminConfirmPayment
+      tags: [admin]
+      summary: Admin confirm payment and optionally set account details
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/PaymentConfirmation"
+      responses:
+        "200":
+          description: Payment confirmed
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Order"
+        "404":
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
   /admin/users:
     get:
       operationId: adminListUsers
@@ -305,6 +407,86 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/AdminStats"
+
+  /admin/chat/conversations:
+    get:
+      operationId: adminListConversations
+      tags: [admin]
+      summary: Admin list all conversations
+      responses:
+        "200":
+          description: All conversations
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/ConversationWithUser"
+
+  /admin/chat/conversations/{id}/messages:
+    get:
+      operationId: adminGetConversationMessages
+      tags: [admin]
+      summary: Admin get messages for a conversation
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Messages
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/ChatMessage"
+
+  /admin/chat/conversations/{id}/reply:
+    post:
+      operationId: adminReplyToConversation
+      tags: [admin]
+      summary: Admin reply to a conversation
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ChatMessageInput"
+      responses:
+        "201":
+          description: Reply sent
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ChatMessage"
+
+  /admin/chat/conversations/{id}/resolve:
+    patch:
+      operationId: adminResolveConversation
+      tags: [admin]
+      summary: Admin resolve a conversation
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Resolved
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MessageResponse"
 
 components:
   schemas:
@@ -347,6 +529,8 @@ components:
           type: string
         discordUsername:
           type: ["string", "null"]
+        discordUserId:
+          type: ["string", "null"]
       required: [username, password]
 
     AuthResponse:
@@ -369,6 +553,8 @@ components:
           type: string
           enum: [customer, admin, booster]
         discordUsername:
+          type: ["string", "null"]
+        discordUserId:
           type: ["string", "null"]
         createdAt:
           type: string
@@ -408,7 +594,35 @@ components:
           type: string
         notes:
           type: ["string", "null"]
+        paymentMethod:
+          type: ["string", "null"]
       required: [serviceId, gameUsername]
+
+    PaymentSubmission:
+      type: object
+      properties:
+        paymentMethod:
+          type: string
+        paymentProof:
+          type: string
+      required: [paymentMethod, paymentProof]
+
+    PaymentConfirmation:
+      type: object
+      properties:
+        accountDetails:
+          type: ["string", "null"]
+      required: []
+
+    OrderStatusUpdate:
+      type: object
+      properties:
+        status:
+          type: string
+          enum: [pending, in_progress, completed, cancelled]
+        accountDetails:
+          type: ["string", "null"]
+      required: [status]
 
     Order:
       type: object
@@ -424,6 +638,15 @@ components:
         status:
           type: string
           enum: [pending, in_progress, completed, cancelled]
+        paymentStatus:
+          type: string
+          enum: [unpaid, pending_verification, paid]
+        paymentMethod:
+          type: ["string", "null"]
+        paymentProof:
+          type: ["string", "null"]
+        accountDetails:
+          type: ["string", "null"]
         currentRank:
           type: ["string", "null"]
         targetRank:
@@ -438,15 +661,7 @@ components:
           type: string
         updatedAt:
           type: string
-      required: [id, userId, serviceId, service, status, gameUsername, totalPrice, createdAt, updatedAt]
-
-    OrderStatusUpdate:
-      type: object
-      properties:
-        status:
-          type: string
-          enum: [pending, in_progress, completed, cancelled]
-      required: [status]
+      required: [id, userId, serviceId, service, status, paymentStatus, gameUsername, totalPrice, createdAt, updatedAt]
 
     DashboardStats:
       type: object
@@ -476,4 +691,77 @@ components:
           type: integer
         totalRevenue:
           type: number
-      required: [totalUsers, totalOrders, pendingOrders, activeOrders, completedOrders, totalRevenue]
+        pendingPayments:
+          type: integer
+      required: [totalUsers, totalOrders, pendingOrders, activeOrders, completedOrders, totalRevenue, pendingPayments]
+
+    ChatMessage:
+      type: object
+      properties:
+        id:
+          type: integer
+        conversationId:
+          type: integer
+        senderId:
+          type: ["integer", "null"]
+        content:
+          type: string
+        isFromBot:
+          type: boolean
+        isFromAdmin:
+          type: boolean
+        createdAt:
+          type: string
+      required: [id, conversationId, content, isFromBot, isFromAdmin, createdAt]
+
+    ChatMessageInput:
+      type: object
+      properties:
+        content:
+          type: string
+      required: [content]
+
+    ChatMessagePair:
+      type: object
+      properties:
+        userMessage:
+          $ref: "#/components/schemas/ChatMessage"
+        botReply:
+          $ref: "#/components/schemas/ChatMessage"
+      required: [userMessage, botReply]
+
+    Conversation:
+      type: object
+      properties:
+        id:
+          type: integer
+        userId:
+          type: integer
+        isResolved:
+          type: boolean
+        lastMessageAt:
+          type: string
+        createdAt:
+          type: string
+      required: [id, userId, isResolved, lastMessageAt, createdAt]
+
+    ConversationWithUser:
+      type: object
+      properties:
+        id:
+          type: integer
+        userId:
+          type: integer
+        username:
+          type: string
+        isResolved:
+          type: boolean
+        lastMessageAt:
+          type: string
+        unreadCount:
+          type: integer
+        lastMessage:
+          type: ["string", "null"]
+        createdAt:
+          type: string
+      required: [id, userId, username, isResolved, lastMessageAt, unreadCount, createdAt]

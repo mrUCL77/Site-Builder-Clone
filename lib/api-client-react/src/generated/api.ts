@@ -22,6 +22,11 @@ import type {
 import type {
   AdminStats,
   AuthResponse,
+  ChatMessage,
+  ChatMessageInput,
+  ChatMessagePair,
+  Conversation,
+  ConversationWithUser,
   DashboardStats,
   ErrorResponse,
   HealthStatus,
@@ -30,6 +35,8 @@ import type {
   Order,
   OrderInput,
   OrderStatusUpdate,
+  PaymentConfirmation,
+  PaymentSubmission,
   RegisterInput,
   Service,
   User
@@ -804,6 +811,77 @@ export function useGetOrder<TData = Awaited<ReturnType<typeof getOrder>>, TError
 
 
 
+export const getSubmitPaymentUrl = (id: number,) => {
+
+
+
+
+  return `/api/orders/${id}/payment`
+}
+
+/**
+ * @summary Submit payment proof for an order
+ */
+export const submitPayment = async (id: number,
+    paymentSubmission: PaymentSubmission, options?: RequestInit): Promise<Order> => {
+
+  return customFetch<Order>(getSubmitPaymentUrl(id),
+  {
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...options?.headers },
+    body: JSON.stringify(paymentSubmission)
+  }
+);}
+
+
+
+
+export const getSubmitPaymentMutationOptions = <TError = ErrorType<ErrorResponse>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof submitPayment>>, TError,{id: number;data: BodyType<PaymentSubmission>}, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof submitPayment>>, TError,{id: number;data: BodyType<PaymentSubmission>}, TContext> => {
+
+const mutationKey = ['submitPayment'];
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof submitPayment>>, {id: number;data: BodyType<PaymentSubmission>}> = (props) => {
+          const {id,data} = props ?? {};
+
+          return  submitPayment(id,data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type SubmitPaymentMutationResult = NonNullable<Awaited<ReturnType<typeof submitPayment>>>
+    export type SubmitPaymentMutationBody = BodyType<PaymentSubmission>
+    export type SubmitPaymentMutationError = ErrorType<ErrorResponse>
+
+    /**
+ * @summary Submit payment proof for an order
+ */
+export const useSubmitPayment = <TError = ErrorType<ErrorResponse>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof submitPayment>>, TError,{id: number;data: BodyType<PaymentSubmission>}, TContext>, request?: SecondParameter<typeof customFetch>}
+ ): UseMutationResult<
+        Awaited<ReturnType<typeof submitPayment>>,
+        TError,
+        {id: number;data: BodyType<PaymentSubmission>},
+        TContext
+      > => {
+      return useMutation(getSubmitPaymentMutationOptions(options));
+    }
+
 export const getGetDashboardStatsUrl = () => {
 
 
@@ -880,6 +958,230 @@ export function useGetDashboardStats<TData = Awaited<ReturnType<typeof getDashbo
 
 
 
+
+export const getGetMyConversationUrl = () => {
+
+
+
+
+  return `/api/chat/conversation`
+}
+
+/**
+ * @summary Get or create my conversation
+ */
+export const getMyConversation = async ( options?: RequestInit): Promise<Conversation> => {
+
+  return customFetch<Conversation>(getGetMyConversationUrl(),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetMyConversationQueryKey = () => {
+    return [
+    `/api/chat/conversation`
+    ] as const;
+    }
+
+
+export const getGetMyConversationQueryOptions = <TData = Awaited<ReturnType<typeof getMyConversation>>, TError = ErrorType<unknown>>( options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof getMyConversation>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetMyConversationQueryKey();
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getMyConversation>>> = ({ signal }) => getMyConversation({ signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getMyConversation>>, TError, TData> & { queryKey: QueryKey }
+}
+
+export type GetMyConversationQueryResult = NonNullable<Awaited<ReturnType<typeof getMyConversation>>>
+export type GetMyConversationQueryError = ErrorType<unknown>
+
+
+/**
+ * @summary Get or create my conversation
+ */
+
+export function useGetMyConversation<TData = Awaited<ReturnType<typeof getMyConversation>>, TError = ErrorType<unknown>>(
+  options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof getMyConversation>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+
+ ):  UseQueryResult<TData, TError> & { queryKey: QueryKey } {
+
+  const queryOptions = getGetMyConversationQueryOptions(options)
+
+  const query = useQuery(queryOptions) as  UseQueryResult<TData, TError> & { queryKey: QueryKey };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export const getGetChatMessagesUrl = () => {
+
+
+
+
+  return `/api/chat/messages`
+}
+
+/**
+ * @summary Get my chat messages
+ */
+export const getChatMessages = async ( options?: RequestInit): Promise<ChatMessage[]> => {
+
+  return customFetch<ChatMessage[]>(getGetChatMessagesUrl(),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetChatMessagesQueryKey = () => {
+    return [
+    `/api/chat/messages`
+    ] as const;
+    }
+
+
+export const getGetChatMessagesQueryOptions = <TData = Awaited<ReturnType<typeof getChatMessages>>, TError = ErrorType<unknown>>( options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof getChatMessages>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetChatMessagesQueryKey();
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getChatMessages>>> = ({ signal }) => getChatMessages({ signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getChatMessages>>, TError, TData> & { queryKey: QueryKey }
+}
+
+export type GetChatMessagesQueryResult = NonNullable<Awaited<ReturnType<typeof getChatMessages>>>
+export type GetChatMessagesQueryError = ErrorType<unknown>
+
+
+/**
+ * @summary Get my chat messages
+ */
+
+export function useGetChatMessages<TData = Awaited<ReturnType<typeof getChatMessages>>, TError = ErrorType<unknown>>(
+  options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof getChatMessages>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+
+ ):  UseQueryResult<TData, TError> & { queryKey: QueryKey } {
+
+  const queryOptions = getGetChatMessagesQueryOptions(options)
+
+  const query = useQuery(queryOptions) as  UseQueryResult<TData, TError> & { queryKey: QueryKey };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export const getSendChatMessageUrl = () => {
+
+
+
+
+  return `/api/chat/messages`
+}
+
+/**
+ * @summary Send a chat message
+ */
+export const sendChatMessage = async (chatMessageInput: ChatMessageInput, options?: RequestInit): Promise<ChatMessagePair> => {
+
+  return customFetch<ChatMessagePair>(getSendChatMessageUrl(),
+  {
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...options?.headers },
+    body: JSON.stringify(chatMessageInput)
+  }
+);}
+
+
+
+
+export const getSendChatMessageMutationOptions = <TError = ErrorType<unknown>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof sendChatMessage>>, TError,{data: BodyType<ChatMessageInput>}, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof sendChatMessage>>, TError,{data: BodyType<ChatMessageInput>}, TContext> => {
+
+const mutationKey = ['sendChatMessage'];
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof sendChatMessage>>, {data: BodyType<ChatMessageInput>}> = (props) => {
+          const {data} = props ?? {};
+
+          return  sendChatMessage(data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type SendChatMessageMutationResult = NonNullable<Awaited<ReturnType<typeof sendChatMessage>>>
+    export type SendChatMessageMutationBody = BodyType<ChatMessageInput>
+    export type SendChatMessageMutationError = ErrorType<unknown>
+
+    /**
+ * @summary Send a chat message
+ */
+export const useSendChatMessage = <TError = ErrorType<unknown>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof sendChatMessage>>, TError,{data: BodyType<ChatMessageInput>}, TContext>, request?: SecondParameter<typeof customFetch>}
+ ): UseMutationResult<
+        Awaited<ReturnType<typeof sendChatMessage>>,
+        TError,
+        {data: BodyType<ChatMessageInput>},
+        TContext
+      > => {
+      return useMutation(getSendChatMessageMutationOptions(options));
+    }
 
 export const getAdminListOrdersUrl = () => {
 
@@ -1027,6 +1329,77 @@ export const useAdminUpdateOrderStatus = <TError = ErrorType<ErrorResponse>,
         TContext
       > => {
       return useMutation(getAdminUpdateOrderStatusMutationOptions(options));
+    }
+
+export const getAdminConfirmPaymentUrl = (id: number,) => {
+
+
+
+
+  return `/api/admin/orders/${id}/payment-confirm`
+}
+
+/**
+ * @summary Admin confirm payment and optionally set account details
+ */
+export const adminConfirmPayment = async (id: number,
+    paymentConfirmation: PaymentConfirmation, options?: RequestInit): Promise<Order> => {
+
+  return customFetch<Order>(getAdminConfirmPaymentUrl(id),
+  {
+    ...options,
+    method: 'PATCH',
+    headers: { 'Content-Type': 'application/json', ...options?.headers },
+    body: JSON.stringify(paymentConfirmation)
+  }
+);}
+
+
+
+
+export const getAdminConfirmPaymentMutationOptions = <TError = ErrorType<ErrorResponse>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof adminConfirmPayment>>, TError,{id: number;data: BodyType<PaymentConfirmation>}, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof adminConfirmPayment>>, TError,{id: number;data: BodyType<PaymentConfirmation>}, TContext> => {
+
+const mutationKey = ['adminConfirmPayment'];
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof adminConfirmPayment>>, {id: number;data: BodyType<PaymentConfirmation>}> = (props) => {
+          const {id,data} = props ?? {};
+
+          return  adminConfirmPayment(id,data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type AdminConfirmPaymentMutationResult = NonNullable<Awaited<ReturnType<typeof adminConfirmPayment>>>
+    export type AdminConfirmPaymentMutationBody = BodyType<PaymentConfirmation>
+    export type AdminConfirmPaymentMutationError = ErrorType<ErrorResponse>
+
+    /**
+ * @summary Admin confirm payment and optionally set account details
+ */
+export const useAdminConfirmPayment = <TError = ErrorType<ErrorResponse>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof adminConfirmPayment>>, TError,{id: number;data: BodyType<PaymentConfirmation>}, TContext>, request?: SecondParameter<typeof customFetch>}
+ ): UseMutationResult<
+        Awaited<ReturnType<typeof adminConfirmPayment>>,
+        TError,
+        {id: number;data: BodyType<PaymentConfirmation>},
+        TContext
+      > => {
+      return useMutation(getAdminConfirmPaymentMutationOptions(options));
     }
 
 export const getAdminListUsersUrl = () => {
@@ -1182,4 +1555,299 @@ export function useAdminGetStats<TData = Awaited<ReturnType<typeof adminGetStats
 
 
 
+
+export const getAdminListConversationsUrl = () => {
+
+
+
+
+  return `/api/admin/chat/conversations`
+}
+
+/**
+ * @summary Admin list all conversations
+ */
+export const adminListConversations = async ( options?: RequestInit): Promise<ConversationWithUser[]> => {
+
+  return customFetch<ConversationWithUser[]>(getAdminListConversationsUrl(),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getAdminListConversationsQueryKey = () => {
+    return [
+    `/api/admin/chat/conversations`
+    ] as const;
+    }
+
+
+export const getAdminListConversationsQueryOptions = <TData = Awaited<ReturnType<typeof adminListConversations>>, TError = ErrorType<unknown>>( options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof adminListConversations>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getAdminListConversationsQueryKey();
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof adminListConversations>>> = ({ signal }) => adminListConversations({ signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof adminListConversations>>, TError, TData> & { queryKey: QueryKey }
+}
+
+export type AdminListConversationsQueryResult = NonNullable<Awaited<ReturnType<typeof adminListConversations>>>
+export type AdminListConversationsQueryError = ErrorType<unknown>
+
+
+/**
+ * @summary Admin list all conversations
+ */
+
+export function useAdminListConversations<TData = Awaited<ReturnType<typeof adminListConversations>>, TError = ErrorType<unknown>>(
+  options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof adminListConversations>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+
+ ):  UseQueryResult<TData, TError> & { queryKey: QueryKey } {
+
+  const queryOptions = getAdminListConversationsQueryOptions(options)
+
+  const query = useQuery(queryOptions) as  UseQueryResult<TData, TError> & { queryKey: QueryKey };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export const getAdminGetConversationMessagesUrl = (id: number,) => {
+
+
+
+
+  return `/api/admin/chat/conversations/${id}/messages`
+}
+
+/**
+ * @summary Admin get messages for a conversation
+ */
+export const adminGetConversationMessages = async (id: number, options?: RequestInit): Promise<ChatMessage[]> => {
+
+  return customFetch<ChatMessage[]>(getAdminGetConversationMessagesUrl(id),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getAdminGetConversationMessagesQueryKey = (id: number,) => {
+    return [
+    `/api/admin/chat/conversations/${id}/messages`
+    ] as const;
+    }
+
+
+export const getAdminGetConversationMessagesQueryOptions = <TData = Awaited<ReturnType<typeof adminGetConversationMessages>>, TError = ErrorType<unknown>>(id: number, options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof adminGetConversationMessages>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getAdminGetConversationMessagesQueryKey(id);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof adminGetConversationMessages>>> = ({ signal }) => adminGetConversationMessages(id, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, enabled: id !== null && id !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof adminGetConversationMessages>>, TError, TData> & { queryKey: QueryKey }
+}
+
+export type AdminGetConversationMessagesQueryResult = NonNullable<Awaited<ReturnType<typeof adminGetConversationMessages>>>
+export type AdminGetConversationMessagesQueryError = ErrorType<unknown>
+
+
+/**
+ * @summary Admin get messages for a conversation
+ */
+
+export function useAdminGetConversationMessages<TData = Awaited<ReturnType<typeof adminGetConversationMessages>>, TError = ErrorType<unknown>>(
+ id: number, options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof adminGetConversationMessages>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+
+ ):  UseQueryResult<TData, TError> & { queryKey: QueryKey } {
+
+  const queryOptions = getAdminGetConversationMessagesQueryOptions(id,options)
+
+  const query = useQuery(queryOptions) as  UseQueryResult<TData, TError> & { queryKey: QueryKey };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export const getAdminReplyToConversationUrl = (id: number,) => {
+
+
+
+
+  return `/api/admin/chat/conversations/${id}/reply`
+}
+
+/**
+ * @summary Admin reply to a conversation
+ */
+export const adminReplyToConversation = async (id: number,
+    chatMessageInput: ChatMessageInput, options?: RequestInit): Promise<ChatMessage> => {
+
+  return customFetch<ChatMessage>(getAdminReplyToConversationUrl(id),
+  {
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...options?.headers },
+    body: JSON.stringify(chatMessageInput)
+  }
+);}
+
+
+
+
+export const getAdminReplyToConversationMutationOptions = <TError = ErrorType<unknown>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof adminReplyToConversation>>, TError,{id: number;data: BodyType<ChatMessageInput>}, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof adminReplyToConversation>>, TError,{id: number;data: BodyType<ChatMessageInput>}, TContext> => {
+
+const mutationKey = ['adminReplyToConversation'];
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof adminReplyToConversation>>, {id: number;data: BodyType<ChatMessageInput>}> = (props) => {
+          const {id,data} = props ?? {};
+
+          return  adminReplyToConversation(id,data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type AdminReplyToConversationMutationResult = NonNullable<Awaited<ReturnType<typeof adminReplyToConversation>>>
+    export type AdminReplyToConversationMutationBody = BodyType<ChatMessageInput>
+    export type AdminReplyToConversationMutationError = ErrorType<unknown>
+
+    /**
+ * @summary Admin reply to a conversation
+ */
+export const useAdminReplyToConversation = <TError = ErrorType<unknown>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof adminReplyToConversation>>, TError,{id: number;data: BodyType<ChatMessageInput>}, TContext>, request?: SecondParameter<typeof customFetch>}
+ ): UseMutationResult<
+        Awaited<ReturnType<typeof adminReplyToConversation>>,
+        TError,
+        {id: number;data: BodyType<ChatMessageInput>},
+        TContext
+      > => {
+      return useMutation(getAdminReplyToConversationMutationOptions(options));
+    }
+
+export const getAdminResolveConversationUrl = (id: number,) => {
+
+
+
+
+  return `/api/admin/chat/conversations/${id}/resolve`
+}
+
+/**
+ * @summary Admin resolve a conversation
+ */
+export const adminResolveConversation = async (id: number, options?: RequestInit): Promise<MessageResponse> => {
+
+  return customFetch<MessageResponse>(getAdminResolveConversationUrl(id),
+  {
+    ...options,
+    method: 'PATCH'
+
+
+  }
+);}
+
+
+
+
+export const getAdminResolveConversationMutationOptions = <TError = ErrorType<unknown>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof adminResolveConversation>>, TError,{id: number}, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof adminResolveConversation>>, TError,{id: number}, TContext> => {
+
+const mutationKey = ['adminResolveConversation'];
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof adminResolveConversation>>, {id: number}> = (props) => {
+          const {id} = props ?? {};
+
+          return  adminResolveConversation(id,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type AdminResolveConversationMutationResult = NonNullable<Awaited<ReturnType<typeof adminResolveConversation>>>
+
+    export type AdminResolveConversationMutationError = ErrorType<unknown>
+
+    /**
+ * @summary Admin resolve a conversation
+ */
+export const useAdminResolveConversation = <TError = ErrorType<unknown>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof adminResolveConversation>>, TError,{id: number}, TContext>, request?: SecondParameter<typeof customFetch>}
+ ): UseMutationResult<
+        Awaited<ReturnType<typeof adminResolveConversation>>,
+        TError,
+        {id: number},
+        TContext
+      > => {
+      return useMutation(getAdminResolveConversationMutationOptions(options));
+    }
 
