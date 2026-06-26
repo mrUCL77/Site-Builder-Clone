@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "THUNDER LVL"
+version = "1.0.0"
+id = "artifacts/thunder-lvl"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 23969
+
+[services.development]
+run = "pnpm --filter @workspace/thunder-lvl run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/thunder-lvl", "run", "build" ]
+publicDir = "artifacts/thunder-lvl/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "23969"
+BASE_PATH = "/"
