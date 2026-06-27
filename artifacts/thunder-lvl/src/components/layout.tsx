@@ -9,11 +9,14 @@ import { cn } from "@/lib/utils";
 import { ChatWidget } from "@/components/chat-widget";
 import { playBellSound } from "@/lib/sound";
 
+// Blue palette constants
+const B  = "59,130,246";   // #3b82f6
+const G  = "251,191,36";   // #fbbf24
+
 export function AppLayout({ children }: { children: React.ReactNode }) {
   const [location, setLocation] = useLocation();
   const { user, logout } = useAuth();
   const logoutMutation = useLogout();
-  const bellRef = useRef<HTMLButtonElement>(null);
 
   const [notifications, setNotifications] = useState([
     { id: 1, message: "تم استلام طلبك #1 بنجاح ⚡", time: "منذ لحظات", read: false },
@@ -55,19 +58,19 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
   const currentPage = navItems.find(n => location === n.href || location.startsWith(`${n.href}/`))?.label || "THUNDER LVL";
 
   return (
-    <div className="flex h-screen w-full bg-[#030309] text-foreground overflow-hidden selection:bg-purple-500/30 grid-bg">
+    <div className="flex h-screen w-full text-foreground overflow-hidden selection:bg-blue-500/30 grid-bg" style={{ background: "#050810" }}>
       <AnimatePresence>
         {isLoggingOut && (
           <motion.div
             initial={{ opacity: 0 }} animate={{ opacity: 1 }}
             className="fixed inset-0 z-[100] flex items-center justify-center"
-            style={{ background: "radial-gradient(circle, rgba(168,85,247,0.3) 0%, #030309 70%)" }}
+            style={{ background: `radial-gradient(circle, rgba(${B},0.25) 0%, #050810 70%)` }}
           >
             <motion.div
               initial={{ scale: 0.5, opacity: 0 }} animate={{ scale: 1, opacity: 1 }}
               transition={{ type: "spring", stiffness: 200 }}
               className="h-20 w-20 rounded-2xl flex items-center justify-center"
-              style={{ background: "linear-gradient(135deg, #a855f7, #fbbf24)", boxShadow: "0 0 60px rgba(168,85,247,0.8)" }}
+              style={{ background: `linear-gradient(135deg, #3b82f6, #fbbf24)`, boxShadow: `0 0 60px rgba(${B},0.8)` }}
             >
               <Zap className="text-white h-10 w-10" />
             </motion.div>
@@ -77,22 +80,21 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
 
       {/* ── Sidebar ── */}
       <aside className="w-60 flex-shrink-0 flex flex-col z-20 relative"
-        style={{ background: "rgba(8,6,18,0.95)", borderLeft: "1px solid rgba(168,85,247,0.15)", backdropFilter: "blur(12px)" }}>
+        style={{ background: "rgba(5,8,18,0.97)", borderLeft: `1px solid rgba(${B},0.15)`, backdropFilter: "blur(12px)" }}>
 
-        {/* Sidebar top glow */}
         <div className="absolute top-0 right-0 w-full h-[200px] pointer-events-none"
-          style={{ background: "radial-gradient(ellipse at top right, rgba(168,85,247,0.1) 0%, transparent 70%)" }} />
+          style={{ background: `radial-gradient(ellipse at top right, rgba(${B},0.08) 0%, transparent 70%)` }} />
 
         {/* Logo */}
         <div className="p-6 flex items-center gap-3 relative overflow-hidden">
           <div className="absolute bottom-0 left-0 w-full h-[1px]"
-            style={{ background: "linear-gradient(to right, transparent, rgba(168,85,247,0.5), rgba(251,191,36,0.3), transparent)" }} />
+            style={{ background: `linear-gradient(to right, transparent, rgba(${B},0.5), rgba(${G},0.3), transparent)` }} />
           <motion.div
             whileHover={{ scale: 1.05 }}
-            className="h-10 w-10 rounded-xl flex items-center justify-center relative"
+            className="h-10 w-10 rounded-xl flex items-center justify-center"
             style={{
-              background: "linear-gradient(135deg, #7c3aed, #a855f7 50%, #f59e0b)",
-              boxShadow: "0 0 20px rgba(168,85,247,0.5), 0 0 40px rgba(168,85,247,0.2)",
+              background: `linear-gradient(135deg, #1d4ed8, #3b82f6 50%, #fbbf24)`,
+              boxShadow: `0 0 20px rgba(${B},0.55), 0 0 40px rgba(${B},0.2)`,
               animation: "glow-pulse 3s ease-in-out infinite",
             }}
           >
@@ -100,7 +102,7 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
           </motion.div>
           <div>
             <h1 className="font-black text-xl tracking-[0.18em] uppercase"
-              style={{ color: "#fbbf24", textShadow: "0 0 10px rgba(251,191,36,0.5)" }}>
+              style={{ color: "#fbbf24", textShadow: `0 0 10px rgba(${G},0.5)` }}>
               THUNDER
             </h1>
             <p className="text-[10px] text-muted-foreground font-medium tracking-wider">⚡ بوابة البوستنج</p>
@@ -118,20 +120,18 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
                     whileHover={{ x: 3 }}
                     className={cn(
                       "flex items-center gap-3 px-3 py-3 rounded-xl transition-all duration-200 font-medium cursor-pointer relative overflow-hidden",
-                      isActive
-                        ? "text-white border-r-2 border-purple-400"
-                        : "text-muted-foreground hover:text-white border-r-2 border-transparent"
+                      isActive ? "text-white border-r-2 border-blue-400" : "text-muted-foreground hover:text-white border-r-2 border-transparent"
                     )}
                     style={isActive ? {
-                      background: "linear-gradient(to left, rgba(168,85,247,0.15), rgba(168,85,247,0.05))",
-                      boxShadow: "inset 0 0 20px rgba(168,85,247,0.05)",
+                      background: `linear-gradient(to left, rgba(${B},0.18), rgba(${B},0.06))`,
+                      boxShadow: `inset 0 0 20px rgba(${B},0.05)`,
                     } : {}}
                   >
                     {isActive && (
                       <motion.div className="absolute inset-0 rounded-xl" layoutId="activeNav"
-                        style={{ background: "linear-gradient(to left, rgba(168,85,247,0.2), transparent)" }} />
+                        style={{ background: `linear-gradient(to left, rgba(${B},0.2), transparent)` }} />
                     )}
-                    <item.icon className={cn("h-5 w-5 relative z-10", isActive ? "text-purple-400" : "")} />
+                    <item.icon className={cn("h-5 w-5 relative z-10", isActive ? "text-blue-400" : "")} />
                     <span className="relative z-10">{item.label}</span>
                   </motion.div>
                 </Link>
@@ -140,12 +140,12 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
           })}
         </nav>
 
-        {/* User + Logout */}
-        <div className="p-4" style={{ borderTop: "1px solid rgba(168,85,247,0.12)" }}>
+        {/* User */}
+        <div className="p-4" style={{ borderTop: `1px solid rgba(${B},0.12)` }}>
           <div className="flex items-center gap-3 px-3 py-3 mb-2 rounded-xl"
-            style={{ background: "rgba(168,85,247,0.06)", border: "1px solid rgba(168,85,247,0.1)" }}>
+            style={{ background: `rgba(${B},0.06)`, border: `1px solid rgba(${B},0.12)` }}>
             <div className="h-9 w-9 rounded-full flex items-center justify-center font-black text-sm"
-              style={{ background: "linear-gradient(135deg, rgba(168,85,247,0.3), rgba(251,191,36,0.2))", border: "1px solid rgba(168,85,247,0.3)", color: "#a855f7" }}>
+              style={{ background: `linear-gradient(135deg, rgba(${B},0.3), rgba(${G},0.2))`, border: `1px solid rgba(${B},0.3)`, color: "#60a5fa" }}>
               {user?.username?.charAt(0).toUpperCase() || 'U'}
             </div>
             <div className="flex-1 overflow-hidden">
@@ -167,29 +167,30 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
 
       {/* ── Main ── */}
       <main className="flex-1 flex flex-col h-screen overflow-hidden relative">
-        {/* Ambient glows */}
         <div className="absolute top-0 left-0 w-[700px] h-[500px] pointer-events-none z-0"
-          style={{ background: "radial-gradient(ellipse, rgba(168,85,247,0.07) 0%, transparent 70%)" }} />
+          style={{ background: `radial-gradient(ellipse, rgba(${B},0.07) 0%, transparent 70%)` }} />
         <div className="absolute bottom-0 right-0 w-[700px] h-[500px] pointer-events-none z-0"
-          style={{ background: "radial-gradient(ellipse, rgba(251,191,36,0.06) 0%, transparent 70%)" }} />
+          style={{ background: `radial-gradient(ellipse, rgba(${G},0.05) 0%, transparent 70%)` }} />
 
         {/* Header */}
         <header className="h-14 flex items-center justify-between px-8 relative z-30"
-          style={{ background: "rgba(6,4,15,0.8)", backdropFilter: "blur(20px)", borderBottom: "1px solid rgba(168,85,247,0.12)" }}>
+          style={{ background: "rgba(4,6,14,0.85)", backdropFilter: "blur(20px)", borderBottom: `1px solid rgba(${B},0.12)` }}>
 
           <div className="flex items-center gap-2">
-            <div className="w-1.5 h-1.5 rounded-full bg-purple-400 animate-pulse" />
+            <div className="w-1.5 h-1.5 rounded-full animate-pulse" style={{ background: "#3b82f6" }} />
             <span className="text-sm font-bold text-white/70 tracking-wider">{currentPage}</span>
           </div>
 
           <div className="relative">
             <motion.button
-              ref={bellRef}
               onClick={handleBellClick}
               whileHover={{ scale: 1.1 }}
               whileTap={{ scale: 0.95 }}
               className="relative p-2.5 rounded-xl transition-colors"
-              style={{ background: unreadCount > 0 ? "rgba(251,191,36,0.08)" : "rgba(255,255,255,0.04)", border: "1px solid rgba(168,85,247,0.15)" }}
+              style={{
+                background: unreadCount > 0 ? `rgba(${G},0.08)` : `rgba(255,255,255,0.04)`,
+                border: `1px solid rgba(${B},0.15)`,
+              }}
             >
               <Bell
                 className={cn("h-5 w-5", unreadCount > 0 ? "text-amber-400" : "text-muted-foreground")}
@@ -221,37 +222,28 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
                   exit={{ opacity: 0, y: -8, scale: 0.96 }}
                   className="absolute left-0 top-12 w-80 z-50 rounded-2xl overflow-hidden"
                   style={{
-                    background: "rgba(10,8,20,0.95)", backdropFilter: "blur(20px)",
-                    border: "1px solid rgba(168,85,247,0.25)",
-                    boxShadow: "0 0 40px rgba(168,85,247,0.15)",
+                    background: "rgba(6,9,20,0.97)", backdropFilter: "blur(20px)",
+                    border: `1px solid rgba(${B},0.22)`,
+                    boxShadow: `0 0 40px rgba(${B},0.12)`,
                   }}
                 >
                   <div className="px-5 py-4 flex items-center justify-between"
-                    style={{ borderBottom: "1px solid rgba(168,85,247,0.1)" }}>
-                    <h3 className="font-black text-xs uppercase tracking-widest" style={{ color: "#a855f7" }}>
-                      ⚡ الإشعارات
-                    </h3>
-                    {unreadCount === 0 && (
-                      <span className="text-[10px] text-muted-foreground border border-white/10 px-2 py-0.5 rounded-full">كل شيء مقروء</span>
-                    )}
+                    style={{ borderBottom: `1px solid rgba(${B},0.1)` }}>
+                    <h3 className="font-black text-xs uppercase tracking-widest text-blue-400">⚡ الإشعارات</h3>
+                    {unreadCount === 0 && <span className="text-[10px] text-muted-foreground border border-white/10 px-2 py-0.5 rounded-full">كل شيء مقروء</span>}
                   </div>
                   <div className="max-h-[300px] overflow-y-auto">
-                    {notifications.length > 0 ? notifications.map((n, i) => (
-                      <motion.div
-                        key={n.id}
-                        initial={{ opacity: 0, x: 10 }}
-                        animate={{ opacity: 1, x: 0 }}
-                        transition={{ delay: i * 0.06 }}
-                        className={cn("p-4 last:border-0 transition-colors hover:bg-white/3", !n.read ? "bg-purple-500/5" : "")}
+                    {notifications.map((n, i) => (
+                      <motion.div key={n.id}
+                        initial={{ opacity: 0, x: 10 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: i * 0.06 }}
+                        className={cn("p-4 last:border-0 transition-colors hover:bg-white/3 relative", !n.read ? "bg-blue-500/5" : "")}
                         style={{ borderBottom: "1px solid rgba(255,255,255,0.04)" }}
                       >
-                        {!n.read && <div className="absolute right-3 top-1/2 -translate-y-1/2 w-1.5 h-1.5 rounded-full bg-purple-400" />}
+                        {!n.read && <div className="absolute right-3 top-1/2 -translate-y-1/2 w-1.5 h-1.5 rounded-full bg-blue-400" />}
                         <p className="text-sm text-foreground">{n.message}</p>
                         <p className="text-xs text-muted-foreground mt-1">{n.time}</p>
                       </motion.div>
-                    )) : (
-                      <div className="p-6 text-center text-muted-foreground text-sm">لا توجد إشعارات</div>
-                    )}
+                    ))}
                   </div>
                 </motion.div>
               )}

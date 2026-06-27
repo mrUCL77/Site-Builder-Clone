@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link, useLocation } from "wouter";
+import { useLocation } from "wouter";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import * as z from "zod";
@@ -21,14 +21,17 @@ const formSchema = z.object({
 });
 
 const cardVariants = {
-  hidden: { opacity: 0, y: 60, scale: 0.92, rotateX: 8 },
-  visible: { opacity: 1, y: 0, scale: 1, rotateX: 0, transition: { duration: 0.7, ease: [0.22, 1, 0.36, 1] } },
+  hidden: { opacity: 0, y: 60, scale: 0.92 },
+  visible: { opacity: 1, y: 0, scale: 1, transition: { duration: 0.7, ease: [0.22, 1, 0.36, 1] } },
 };
 
 const fieldVariants = {
   hidden: { opacity: 0, x: 20 },
   visible: (i: number) => ({ opacity: 1, x: 0, transition: { delay: 0.3 + i * 0.12, duration: 0.5, ease: "easeOut" } }),
 };
+
+const B = "59,130,246";
+const G = "251,191,36";
 
 export function Login() {
   const [, setLocation] = useLocation();
@@ -62,23 +65,23 @@ export function Login() {
   }
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-[#030309] grid-bg relative overflow-hidden scanlines">
-      <ParticleBg count={70} />
+    <div className="min-h-screen flex items-center justify-center grid-bg relative overflow-hidden scanlines" style={{ background: "#050810" }}>
+      <ParticleBg count={65} />
 
-      {/* Big ambient glows */}
+      {/* Ambient glows */}
       <div className="absolute top-[-20%] right-[-10%] w-[700px] h-[700px] rounded-full pointer-events-none"
-        style={{ background: "radial-gradient(circle, rgba(168,85,247,0.12) 0%, transparent 70%)" }} />
+        style={{ background: `radial-gradient(circle, rgba(${B},0.1) 0%, transparent 70%)` }} />
       <div className="absolute bottom-[-20%] left-[-10%] w-[700px] h-[700px] rounded-full pointer-events-none"
-        style={{ background: "radial-gradient(circle, rgba(251,191,36,0.08) 0%, transparent 70%)" }} />
+        style={{ background: `radial-gradient(circle, rgba(${G},0.07) 0%, transparent 70%)` }} />
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[900px] h-[900px] rounded-full pointer-events-none"
-        style={{ background: "radial-gradient(circle, rgba(168,85,247,0.05) 0%, transparent 65%)" }} />
+        style={{ background: `radial-gradient(circle, rgba(${B},0.04) 0%, transparent 65%)` }} />
 
-      {/* Corner decoration lines */}
-      <div className="absolute top-0 left-0 w-40 h-40 border-l-2 border-t-2 border-purple-500/20 pointer-events-none" />
-      <div className="absolute bottom-0 right-0 w-40 h-40 border-r-2 border-b-2 border-amber-500/20 pointer-events-none" />
+      {/* Corner lines */}
+      <div className="absolute top-0 left-0 w-40 h-40 border-l-2 border-t-2 pointer-events-none" style={{ borderColor: `rgba(${B},0.2)` }} />
+      <div className="absolute bottom-0 right-0 w-40 h-40 border-r-2 border-b-2 pointer-events-none" style={{ borderColor: `rgba(${G},0.2)` }} />
 
       <div className="absolute top-6 right-6 z-20">
-        <Button variant="ghost" size="sm" className="text-muted-foreground hover:text-white border border-white/5 bg-white/3">
+        <Button variant="ghost" size="sm" className="text-muted-foreground hover:text-white border border-white/5">
           <Globe className="h-4 w-4 ml-2" />
           العربية / EN
         </Button>
@@ -86,11 +89,9 @@ export function Login() {
 
       <motion.div
         className="w-full max-w-[440px] px-4 relative z-10"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 0.3 }}
+        initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.3 }}
       >
-        {/* Logo + Title */}
+        {/* Logo */}
         <div className="flex flex-col items-center mb-10">
           <motion.div
             initial={{ scale: 0, rotate: -180 }}
@@ -98,14 +99,17 @@ export function Login() {
             transition={{ type: "spring", stiffness: 200, damping: 18 }}
             className="relative mb-5"
           >
-            <div className="h-20 w-20 rounded-2xl bg-gradient-to-br from-purple-600 via-purple-500 to-amber-500 flex items-center justify-center"
-              style={{ boxShadow: "0 0 40px rgba(168,85,247,0.6), 0 0 80px rgba(168,85,247,0.3), inset 0 1px 0 rgba(255,255,255,0.15)" }}>
+            <div className="h-20 w-20 rounded-2xl flex items-center justify-center"
+              style={{
+                background: `linear-gradient(135deg, #1d4ed8, #3b82f6 50%, #fbbf24)`,
+                boxShadow: `0 0 40px rgba(${B},0.6), 0 0 80px rgba(${B},0.25), inset 0 1px 0 rgba(255,255,255,0.15)`,
+              }}>
               <Zap className="text-white h-10 w-10 drop-shadow-lg" />
             </div>
             {/* Orbit dot */}
             <div className="absolute inset-0 flex items-center justify-center">
-              <div className="h-3 w-3 rounded-full bg-amber-400"
-                style={{ animation: "orbit 3s linear infinite", boxShadow: "0 0 8px rgba(251,191,36,0.8)" }} />
+              <div className="h-3 w-3 rounded-full"
+                style={{ background: "#fbbf24", animation: "orbit 3s linear infinite", boxShadow: "0 0 8px rgba(251,191,36,0.8)" }} />
             </div>
           </motion.div>
 
@@ -113,18 +117,16 @@ export function Login() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.2, duration: 0.6 }}
-            className="text-4xl font-black tracking-[0.25em] uppercase glitch-text neon-text-gold"
+            className="text-4xl font-black tracking-[0.25em] uppercase glitch-text"
             data-text="THUNDER LVL"
-            style={{ color: "#fbbf24", fontFamily: "var(--app-font-sans)" }}
+            style={{ color: "#fbbf24", textShadow: `0 0 20px rgba(${G},0.6), 0 0 50px rgba(${G},0.2)` }}
           >
             THUNDER LVL
           </motion.h1>
 
           <motion.p
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.35 }}
-            className="text-muted-foreground mt-2 font-medium text-sm tracking-wider"
+            initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.35 }}
+            className="text-muted-foreground mt-2 text-sm tracking-wider"
           >
             ⚡ بوابة البوستنج الاحترافية
           </motion.p>
@@ -132,30 +134,27 @@ export function Login() {
 
         {/* Card */}
         <motion.div
-          variants={cardVariants}
-          initial="hidden"
-          animate="visible"
-          className="relative border rounded-2xl p-8 overflow-hidden"
+          variants={cardVariants} initial="hidden" animate="visible"
+          className="relative rounded-2xl p-8 overflow-hidden"
           style={{
-            background: "rgba(11,10,20,0.85)",
+            background: "rgba(8,12,26,0.88)",
             backdropFilter: "blur(24px)",
-            borderColor: "rgba(168,85,247,0.25)",
-            boxShadow: "0 0 40px rgba(168,85,247,0.1), 0 0 80px rgba(168,85,247,0.05), inset 0 1px 0 rgba(168,85,247,0.1)",
+            border: `1px solid rgba(${B},0.22)`,
+            boxShadow: `0 0 50px rgba(${B},0.1), inset 0 1px 0 rgba(${B},0.1)`,
           }}
         >
-          {/* Card inner glow */}
-          <div className="absolute top-0 left-1/2 -translate-x-1/2 w-3/4 h-px bg-gradient-to-r from-transparent via-purple-500/50 to-transparent" />
+          <div className="absolute top-0 left-1/2 -translate-x-1/2 w-3/4 h-px"
+            style={{ background: `linear-gradient(to right, transparent, rgba(${B},0.5), transparent)` }} />
 
           <AnimatePresence>
             {success && (
               <motion.div
-                initial={{ opacity: 0, scale: 0.8 }}
-                animate={{ opacity: 1, scale: 1 }}
+                initial={{ opacity: 0, scale: 0.8 }} animate={{ opacity: 1, scale: 1 }}
                 className="absolute inset-0 flex items-center justify-center bg-black/80 z-50 rounded-2xl"
               >
                 <div className="text-center">
                   <div className="text-5xl mb-3">⚡</div>
-                  <p className="text-white font-bold text-lg neon-text-gold">مرحباً بك!</p>
+                  <p className="text-white font-bold text-lg" style={{ textShadow: `0 0 15px rgba(${G},0.7)` }}>مرحباً بك!</p>
                 </div>
               </motion.div>
             )}
@@ -163,14 +162,14 @@ export function Login() {
 
           <Form {...form}>
             <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-5">
-              {["username", "password"].map((name, i) => (
+              {(["username", "password"] as const).map((name, i) => (
                 <motion.div key={name} custom={i} variants={fieldVariants} initial="hidden" animate="visible">
                   <FormField
                     control={form.control}
-                    name={name as "username" | "password"}
+                    name={name}
                     render={({ field }) => (
                       <FormItem>
-                        <FormLabel className="text-purple-300/80 tracking-widest text-xs uppercase font-bold">
+                        <FormLabel className="tracking-widest text-xs uppercase font-bold" style={{ color: `rgba(${B},0.85)` }}>
                           {name === "username" ? "اسم المستخدم" : "كلمة المرور"}
                         </FormLabel>
                         <FormControl>
@@ -178,18 +177,9 @@ export function Login() {
                             type={name === "password" ? "password" : "text"}
                             placeholder={name === "username" ? "أدخل اسم المستخدم" : "أدخل كلمة المرور"}
                             className="h-12 rounded-xl text-white placeholder:text-muted-foreground/40 transition-all duration-200"
-                            style={{
-                              background: "rgba(168,85,247,0.06)",
-                              border: "1px solid rgba(168,85,247,0.2)",
-                            }}
-                            onFocus={e => {
-                              e.target.style.borderColor = "rgba(168,85,247,0.6)";
-                              e.target.style.boxShadow = "0 0 16px rgba(168,85,247,0.2)";
-                            }}
-                            onBlur={e => {
-                              e.target.style.borderColor = "rgba(168,85,247,0.2)";
-                              e.target.style.boxShadow = "none";
-                            }}
+                            style={{ background: `rgba(${B},0.06)`, border: `1px solid rgba(${B},0.2)` }}
+                            onFocus={e => { e.target.style.borderColor = `rgba(${B},0.6)`; e.target.style.boxShadow = `0 0 16px rgba(${B},0.2)`; }}
+                            onBlur={e =>  { e.target.style.borderColor = `rgba(${B},0.2)`; e.target.style.boxShadow = "none"; }}
                             {...field}
                           />
                         </FormControl>
@@ -200,33 +190,25 @@ export function Login() {
                 </motion.div>
               ))}
 
-              <motion.div
-                custom={2}
-                variants={fieldVariants}
-                initial="hidden"
-                animate="visible"
-                className="pt-1"
-              >
+              <motion.div custom={2} variants={fieldVariants} initial="hidden" animate="visible" className="pt-1">
                 <Button
                   type="submit"
-                  className="w-full h-13 text-base font-black uppercase tracking-wider shimmer-btn rounded-xl border-0 transition-all duration-200 hover:scale-[1.02]"
+                  className="w-full h-12 text-base font-black uppercase tracking-wider shimmer-btn rounded-xl border-0 hover:scale-[1.02] transition-all duration-200"
                   style={{
-                    background: "linear-gradient(135deg, #a855f7 0%, #7c3aed 40%, #f59e0b 100%)",
-                    boxShadow: loginMutation.isPending
-                      ? "none"
-                      : "0 0 25px rgba(168,85,247,0.5), 0 0 50px rgba(168,85,247,0.2)",
+                    background: `linear-gradient(135deg, #1d4ed8 0%, #3b82f6 45%, #fbbf24 100%)`,
+                    boxShadow: loginMutation.isPending ? "none" : `0 0 25px rgba(${B},0.5), 0 0 50px rgba(${B},0.2)`,
                     color: "white",
                   }}
                   disabled={loginMutation.isPending}
                 >
                   <AnimatePresence mode="wait">
                     {loginMutation.isPending ? (
-                      <motion.div key="loading" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="flex items-center gap-2">
+                      <motion.div key="l" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="flex items-center gap-2">
                         <div className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin" />
                         جاري الدخول...
                       </motion.div>
                     ) : (
-                      <motion.span key="text" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
+                      <motion.span key="t" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
                         ⚡ تسجيل الدخول
                       </motion.span>
                     )}
@@ -235,16 +217,15 @@ export function Login() {
               </motion.div>
             </form>
           </Form>
-
         </motion.div>
 
         {/* Discord link */}
         <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.8 }} className="mt-10 text-center">
           <a href="https://discord.gg/QzrNwnUR6j" target="_blank" rel="noopener noreferrer"
-            className="text-muted-foreground/60 hover:text-white transition-colors text-sm font-medium flex items-center justify-center gap-2 hover:gap-3 duration-200">
+            className="text-muted-foreground/50 hover:text-white transition-all text-sm flex items-center justify-center gap-2">
             <span className="relative flex h-2.5 w-2.5">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#5865F2] opacity-75"></span>
-              <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#5865F2]"></span>
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#5865F2] opacity-75" />
+              <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#5865F2]" />
             </span>
             انضم لمجتمعنا على ديسكورد
           </a>

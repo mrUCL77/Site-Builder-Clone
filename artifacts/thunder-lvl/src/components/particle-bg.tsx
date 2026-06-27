@@ -1,21 +1,16 @@
 import { useMemo } from "react";
 
 interface Particle {
-  id: number;
-  x: number;
-  y: number;
-  size: number;
-  delay: number;
-  dur: number;
-  color: string;
+  id: number; x: number; y: number;
+  size: number; delay: number; dur: number; color: string;
 }
 
 const COLORS = [
-  "rgba(168,85,247,0.7)",
-  "rgba(251,191,36,0.6)",
-  "rgba(34,211,238,0.5)",
-  "rgba(168,85,247,0.4)",
-  "rgba(251,191,36,0.4)",
+  "rgba(59,130,246,0.7)",
+  "rgba(251,191,36,0.55)",
+  "rgba(96,165,250,0.6)",
+  "rgba(147,197,253,0.5)",
+  "rgba(251,191,36,0.35)",
 ];
 
 export function ParticleBg({ count = 60 }: { count?: number }) {
@@ -39,10 +34,8 @@ export function ParticleBg({ count = 60 }: { count?: number }) {
           key={p.id}
           className="absolute rounded-full particle-float"
           style={{
-            left: `${p.x}%`,
-            top: `${p.y}%`,
-            width: p.size,
-            height: p.size,
+            left: `${p.x}%`, top: `${p.y}%`,
+            width: p.size, height: p.size,
             background: p.color,
             boxShadow: `0 0 ${p.size * 4}px ${p.color}`,
             animationDelay: `${p.delay}s`,
@@ -50,17 +43,11 @@ export function ParticleBg({ count = 60 }: { count?: number }) {
           }}
         />
       ))}
-
-      {/* Lightning streaks */}
       {[0.2, 0.5, 0.75].map((pos, i) => (
-        <div
-          key={`l${i}`}
-          className="absolute w-px lightning-streak"
+        <div key={`l${i}`} className="absolute w-px lightning-streak"
           style={{
-            left: `${pos * 100}%`,
-            top: 0,
-            height: "100%",
-            background: "linear-gradient(to bottom, transparent, rgba(168,85,247,0.15) 30%, rgba(251,191,36,0.1) 60%, transparent)",
+            left: `${pos * 100}%`, top: 0, height: "100%",
+            background: "linear-gradient(to bottom, transparent, rgba(59,130,246,0.15) 30%, rgba(251,191,36,0.08) 60%, transparent)",
             animationDelay: `${i * 2.5}s`,
           }}
         />

@@ -69,59 +69,59 @@
 }
 
 /* ═══════════════════════════════════════════
-   THUNDER LVL — ELECTRIC NEON THEME
+   THUNDER LVL — STEEL BLUE THEME
    ═══════════════════════════════════════════ */
 :root {
-  --button-outline: rgba(168, 85, 247, 0.15);
-  --badge-outline: rgba(168, 85, 247, 0.08);
+  --button-outline: rgba(59, 130, 246, 0.15);
+  --badge-outline: rgba(59, 130, 246, 0.08);
   --opaque-button-border-intensity: 9;
-  --elevate-1: rgba(168, 85, 247, 0.06);
-  --elevate-2: rgba(168, 85, 247, 0.12);
+  --elevate-1: rgba(59, 130, 246, 0.06);
+  --elevate-2: rgba(59, 130, 246, 0.12);
 
-  /* ── Core backgrounds ── */
-  --background: 248 30% 4%;        /* #030309 deep void */
-  --foreground: 220 30% 95%;
+  /* ── Backgrounds ── */
+  --background: 220 30% 4%;         /* #050810 deep navy-black */
+  --foreground: 210 40% 96%;
 
-  --border: 270 40% 18%;
+  --border: 214 40% 18%;
 
-  --card: 258 28% 7%;               /* #0b0a14 purple-tinted dark */
-  --card-foreground: 220 30% 95%;
-  --card-border: 270 40% 16%;
+  --card: 220 28% 7%;               /* #0b0f1a blue-tinted dark */
+  --card-foreground: 210 40% 96%;
+  --card-border: 214 40% 16%;
 
-  --sidebar: 258 28% 6%;
-  --sidebar-foreground: 220 30% 95%;
-  --sidebar-border: 270 40% 14%;
-  --sidebar-primary: 270 96% 65%;
+  --sidebar: 220 28% 6%;
+  --sidebar-foreground: 210 40% 96%;
+  --sidebar-border: 214 40% 13%;
+  --sidebar-primary: 214 89% 60%;
   --sidebar-primary-foreground: 0 0% 100%;
-  --sidebar-accent: 270 40% 14%;
-  --sidebar-accent-foreground: 220 30% 95%;
-  --sidebar-ring: 270 96% 65%;
+  --sidebar-accent: 214 35% 14%;
+  --sidebar-accent-foreground: 210 40% 96%;
+  --sidebar-ring: 214 89% 60%;
 
-  --popover: 258 28% 7%;
-  --popover-foreground: 220 30% 95%;
-  --popover-border: 270 40% 16%;
+  --popover: 220 28% 7%;
+  --popover-foreground: 210 40% 96%;
+  --popover-border: 214 40% 16%;
 
-  /* ── Electric Purple primary ── */
-  --primary: 270 96% 65%;           /* #a855f7 */
+  /* ── Electric Blue primary ── */
+  --primary: 214 89% 60%;           /* #3b82f6 */
   --primary-foreground: 0 0% 100%;
 
-  --secondary: 270 30% 14%;
-  --secondary-foreground: 220 30% 90%;
+  --secondary: 214 30% 14%;
+  --secondary-foreground: 210 40% 90%;
 
-  --muted: 270 30% 12%;
-  --muted-foreground: 220 20% 55%;
+  --muted: 214 30% 12%;
+  --muted-foreground: 210 20% 55%;
 
-  /* ── Electric Gold accent ── */
+  /* ── Gold accent ── */
   --accent: 43 100% 60%;            /* #fbbf24 */
-  --accent-foreground: 240 25% 4%;
+  --accent-foreground: 220 30% 4%;
 
   --destructive: 0 90% 60%;
   --destructive-foreground: 0 0% 100%;
 
-  --input: 270 30% 13%;
-  --ring: 270 96% 65%;
+  --input: 214 30% 13%;
+  --ring: 214 89% 60%;
 
-  --chart-1: 270 96% 65%;
+  --chart-1: 214 89% 60%;
   --chart-2: 43 100% 60%;
   --chart-3: 188 100% 50%;
   --chart-4: 160 84% 45%;
@@ -140,7 +140,6 @@
   --shadow-lg:  0 0 0 transparent;
   --shadow-xl:  0 0 0 transparent;
   --shadow-2xl: 0 0 0 transparent;
-
   --tracking-normal: 0em;
   --spacing: 0.25rem;
 
@@ -172,7 +171,7 @@
 }
 
 /* ═══════════════════════════════════════════
-   UTILITIES + CUSTOM THUNDER CLASSES
+   UTILITIES
    ═══════════════════════════════════════════ */
 @layer utilities {
 
@@ -228,39 +227,39 @@
   .border.hover-elevate-2:not(.no-hover-interaction-elevate)::after,
   .border.active-elevate-2:not(.no-active-interaction-elevate)::after { inset: -1px; }
 
-  /* ─── Thunder grid background ─── */
+  /* ─── Thunder grid ─── */
   .grid-bg {
-    background-color: #030309;
+    background-color: #050810;
     background-image:
-      linear-gradient(rgba(168,85,247,.04) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(168,85,247,.04) 1px, transparent 1px),
+      linear-gradient(rgba(59,130,246,.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(59,130,246,.04) 1px, transparent 1px),
       linear-gradient(rgba(251,191,36,.015) 1px, transparent 1px),
       linear-gradient(90deg, rgba(251,191,36,.015) 1px, transparent 1px);
     background-size: 40px 40px, 40px 40px, 200px 200px, 200px 200px;
   }
 
-  /* ─── Neon glow variants ─── */
-  .glow-purple  { box-shadow: 0 0 30px rgba(168,85,247,0.25), 0 0 80px rgba(168,85,247,0.1); }
-  .glow-gold    { box-shadow: 0 0 30px rgba(251,191,36,0.20), 0 0 80px rgba(251,191,36,0.08); }
-  .glow-cyan    { box-shadow: 0 0 30px rgba(34,211,238,0.25), 0 0 80px rgba(34,211,238,0.1); }
+  /* ─── Glows ─── */
+  .glow-blue   { box-shadow: 0 0 30px rgba(59,130,246,0.30), 0 0 80px rgba(59,130,246,0.12); }
+  .glow-gold   { box-shadow: 0 0 30px rgba(251,191,36,0.22), 0 0 80px rgba(251,191,36,0.08); }
+  .glow-cyan   { box-shadow: 0 0 30px rgba(34,211,238,0.25), 0 0 80px rgba(34,211,238,0.1); }
 
-  /* ─── Neon text shadows ─── */
-  .neon-text-purple { text-shadow: 0 0 10px rgba(168,85,247,0.8), 0 0 30px rgba(168,85,247,0.4), 0 0 60px rgba(168,85,247,0.2); }
-  .neon-text-gold   { text-shadow: 0 0 10px rgba(251,191,36,0.9), 0 0 30px rgba(251,191,36,0.5), 0 0 60px rgba(251,191,36,0.2); }
+  /* ─── Neon text ─── */
+  .neon-text-blue { text-shadow: 0 0 10px rgba(59,130,246,0.9), 0 0 30px rgba(59,130,246,0.5), 0 0 60px rgba(59,130,246,0.25); }
+  .neon-text-gold { text-shadow: 0 0 10px rgba(251,191,36,0.9), 0 0 30px rgba(251,191,36,0.5), 0 0 60px rgba(251,191,36,0.25); }
 
-  /* ─── Shimmer button ─── */
+  /* ─── Shimmer ─── */
   .shimmer-btn { position: relative; overflow: hidden; }
   .shimmer-btn::after {
     content: '';
     position: absolute;
     top: 0; left: -100%;
     width: 60%; height: 100%;
-    background: linear-gradient(to right, transparent, rgba(255,255,255,0.25), transparent);
+    background: linear-gradient(to right, transparent, rgba(255,255,255,0.22), transparent);
     transform: skewX(-20deg);
   }
   .shimmer-btn:hover::after { animation: shimmer 1.2s ease-in-out infinite; }
 
-  /* ─── Scanline overlay ─── */
+  /* ─── Scanlines ─── */
   .scanlines::after {
     content: '';
     position: absolute;
@@ -277,10 +276,7 @@
   }
 
   /* ─── Glitch text ─── */
-  .glitch-text {
-    position: relative;
-    animation: glitch-base 8s infinite;
-  }
+  .glitch-text { position: relative; animation: glitch-base 8s infinite; }
   .glitch-text::before,
   .glitch-text::after {
     content: attr(data-text);
@@ -290,7 +286,7 @@
     opacity: 0;
   }
   .glitch-text::before {
-    color: #a855f7;
+    color: #60a5fa;
     animation: glitch-before 8s infinite;
     clip-path: polygon(0 0, 100% 0, 100% 45%, 0 45%);
   }
@@ -300,40 +296,29 @@
     clip-path: polygon(0 55%, 100% 55%, 100% 100%, 0 100%);
   }
 
-  /* ─── Floating particles ─── */
-  .particle-float {
-    animation: particle-drift linear infinite;
-    opacity: 0;
-  }
+  /* ─── Particle float ─── */
+  .particle-float { animation: particle-drift linear infinite; opacity: 0; }
 
-  /* ─── Lightning streak ─── */
-  .lightning-streak {
-    animation: lightning-flash 6s ease-in-out infinite;
-    opacity: 0;
-  }
+  /* ─── Lightning ─── */
+  .lightning-streak { animation: lightning-flash 6s ease-in-out infinite; opacity: 0; }
 
-  /* ─── Hover card effect ─── */
-  .card-hover {
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
-  }
+  /* ─── Card hover ─── */
+  .card-hover { transition: transform 0.3s ease, box-shadow 0.3s ease; }
   .card-hover:hover {
     transform: translateY(-4px) scale(1.01);
-    box-shadow: 0 0 30px rgba(168,85,247,0.2), 0 0 60px rgba(168,85,247,0.08);
+    box-shadow: 0 0 30px rgba(59,130,246,0.2), 0 0 60px rgba(59,130,246,0.08);
   }
 
-  /* ─── Pulsing border ─── */
-  .border-pulse {
-    animation: border-pulse 3s ease-in-out infinite;
-  }
+  /* ─── Border pulse ─── */
+  .border-pulse { animation: border-pulse 3s ease-in-out infinite; }
 
-  /* ═══════════════════════════════
+  /* ═══════════════════
      KEYFRAMES
-     ═══════════════════════════════ */
-
+     ═══════════════════ */
   @keyframes glow-pulse {
-    0%   { box-shadow: 0 0 15px rgba(168,85,247,0.4), 0 0 30px rgba(251,191,36,0.2); }
-    50%  { box-shadow: 0 0 30px rgba(168,85,247,0.7), 0 0 60px rgba(251,191,36,0.4); }
-    100% { box-shadow: 0 0 15px rgba(168,85,247,0.4), 0 0 30px rgba(251,191,36,0.2); }
+    0%   { box-shadow: 0 0 15px rgba(59,130,246,0.5), 0 0 30px rgba(251,191,36,0.2); }
+    50%  { box-shadow: 0 0 30px rgba(59,130,246,0.8), 0 0 60px rgba(251,191,36,0.3); }
+    100% { box-shadow: 0 0 15px rgba(59,130,246,0.5), 0 0 30px rgba(251,191,36,0.2); }
   }
 
   @keyframes float {
@@ -363,15 +348,15 @@
   @keyframes particle-drift {
     0%   { opacity: 0; transform: translateY(0) scale(0); }
     10%  { opacity: 1; transform: translateY(-20px) scale(1); }
-    90%  { opacity: 0.5; transform: translateY(-80vh) scale(0.5); }
+    90%  { opacity: 0.4; transform: translateY(-80vh) scale(0.5); }
     100% { opacity: 0; transform: translateY(-100vh) scale(0); }
   }
 
   @keyframes lightning-flash {
     0%, 85%, 100% { opacity: 0; }
-    87% { opacity: 0.8; }
+    87% { opacity: 0.7; }
     89% { opacity: 0; }
-    91% { opacity: 0.4; }
+    91% { opacity: 0.3; }
     93% { opacity: 0; }
   }
 
@@ -399,25 +384,12 @@
   }
 
   @keyframes border-pulse {
-    0%, 100% { border-color: rgba(168,85,247,0.3); box-shadow: 0 0 10px rgba(168,85,247,0.1); }
-    50%       { border-color: rgba(251,191,36,0.5); box-shadow: 0 0 20px rgba(251,191,36,0.2); }
+    0%, 100% { border-color: rgba(59,130,246,0.35); box-shadow: 0 0 10px rgba(59,130,246,0.12); }
+    50%       { border-color: rgba(251,191,36,0.5);  box-shadow: 0 0 20px rgba(251,191,36,0.2); }
   }
 
   @keyframes orbit {
     from { transform: rotate(0deg) translateX(28px) rotate(0deg); }
     to   { transform: rotate(360deg) translateX(28px) rotate(-360deg); }
-  }
-
-  @keyframes counter-up {
-    from { opacity: 0; transform: translateY(20px); }
-    to   { opacity: 1; transform: translateY(0); }
-  }
-
-  @keyframes neon-flicker {
-    0%, 95%, 100% { opacity: 1; }
-    96% { opacity: 0.4; }
-    97% { opacity: 1; }
-    98% { opacity: 0.6; }
-    99% { opacity: 1; }
   }
 }
