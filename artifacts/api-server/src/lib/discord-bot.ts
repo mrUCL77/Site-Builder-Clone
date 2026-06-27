@@ -3,6 +3,7 @@ import {
   EmbedBuilder, TextChannel,
   SlashCommandBuilder, REST, Routes,
   ChatInputCommandInteraction, InteractionType,
+  MessageFlags,
 } from "discord.js";
 import { logger } from "./logger";
 
@@ -164,7 +165,7 @@ export async function initDiscordBot() {
 
     switch (cmd.commandName) {
       case "help":
-        await cmd.reply({ embeds: [helpEmbed()], ephemeral: true });
+        await cmd.reply({ embeds: [helpEmbed()], flags: MessageFlags.Ephemeral });
         break;
       case "ping":
         await cmd.reply({
@@ -173,7 +174,7 @@ export async function initDiscordBot() {
             .setTitle("🏓 Pong!")
             .setDescription(`البوت يعمل بشكل طبيعي ✅\nالـ Latency: **${client!.ws.ping}ms**`)
             .setTimestamp()],
-          ephemeral: true
+          flags: MessageFlags.Ephemeral,
         });
         break;
       case "services":
@@ -183,7 +184,7 @@ export async function initDiscordBot() {
         await cmd.reply({ embeds: [pricesEmbed()] });
         break;
       case "payment":
-        await cmd.reply({ embeds: [paymentEmbed()], ephemeral: true });
+        await cmd.reply({ embeds: [paymentEmbed()], flags: MessageFlags.Ephemeral });
         break;
       case "discord":
         await cmd.reply({
