@@ -7,10 +7,10 @@ interface Particle {
 
 const COLORS = [
   "rgba(59,130,246,0.7)",
-  "rgba(251,191,36,0.55)",
+  "rgba(34,211,238,0.55)",
   "rgba(96,165,250,0.6)",
   "rgba(147,197,253,0.5)",
-  "rgba(251,191,36,0.35)",
+  "rgba(34,211,238,0.35)",
 ];
 
 export function ParticleBg({ count = 60 }: { count?: number }) {
@@ -47,7 +47,7 @@ export function ParticleBg({ count = 60 }: { count?: number }) {
         <div key={`l${i}`} className="absolute w-px lightning-streak"
           style={{
             left: `${pos * 100}%`, top: 0, height: "100%",
-            background: "linear-gradient(to bottom, transparent, rgba(59,130,246,0.15) 30%, rgba(251,191,36,0.08) 60%, transparent)",
+            background: "linear-gradient(to bottom, transparent, rgba(59,130,246,0.15) 30%, rgba(34,211,238,0.08) 60%, transparent)",
             animationDelay: `${i * 2.5}s`,
           }}
         />

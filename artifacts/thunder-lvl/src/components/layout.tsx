@@ -9,9 +9,9 @@ import { cn } from "@/lib/utils";
 import { ChatWidget } from "@/components/chat-widget";
 import { playBellSound } from "@/lib/sound";
 
-// Blue palette constants
+// Blue + Cyan palette constants
 const B  = "59,130,246";   // #3b82f6
-const G  = "251,191,36";   // #fbbf24
+const G  = "34,211,238";   // #22d3ee
 
 export function AppLayout({ children }: { children: React.ReactNode }) {
   const [location, setLocation] = useLocation();
@@ -70,7 +70,7 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
               initial={{ scale: 0.5, opacity: 0 }} animate={{ scale: 1, opacity: 1 }}
               transition={{ type: "spring", stiffness: 200 }}
               className="h-20 w-20 rounded-2xl flex items-center justify-center"
-              style={{ background: `linear-gradient(135deg, #3b82f6, #fbbf24)`, boxShadow: `0 0 60px rgba(${B},0.8)` }}
+              style={{ background: `linear-gradient(135deg, #0369a1, #3b82f6 55%, #22d3ee)`, boxShadow: `0 0 60px rgba(${B},0.8)` }}
             >
               <Zap className="text-white h-10 w-10" />
             </motion.div>
@@ -93,7 +93,7 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
             whileHover={{ scale: 1.05 }}
             className="h-10 w-10 rounded-xl flex items-center justify-center"
             style={{
-              background: `linear-gradient(135deg, #1d4ed8, #3b82f6 50%, #fbbf24)`,
+              background: `linear-gradient(135deg, #0369a1, #3b82f6 55%, #22d3ee)`,
               boxShadow: `0 0 20px rgba(${B},0.55), 0 0 40px rgba(${B},0.2)`,
               animation: "glow-pulse 3s ease-in-out infinite",
             }}
@@ -102,7 +102,7 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
           </motion.div>
           <div>
             <h1 className="font-black text-xl tracking-[0.18em] uppercase"
-              style={{ color: "#fbbf24", textShadow: `0 0 10px rgba(${G},0.5)` }}>
+              style={{ color: "#22d3ee", textShadow: `0 0 10px rgba(${G},0.5)` }}>
               THUNDER
             </h1>
             <p className="text-[10px] text-muted-foreground font-medium tracking-wider">⚡ بوابة البوستنج</p>
@@ -188,7 +188,7 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
               whileTap={{ scale: 0.95 }}
               className="relative p-2.5 rounded-xl transition-colors"
               style={{
-                background: unreadCount > 0 ? `rgba(${G},0.08)` : `rgba(255,255,255,0.04)`,
+                background: unreadCount > 0 ? `rgba(${G},0.07)` : `rgba(255,255,255,0.04)`,
                 border: `1px solid rgba(${B},0.15)`,
               }}
             >
@@ -196,9 +196,9 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
                 className={cn("h-5 w-5", unreadCount > 0 ? "text-amber-400" : "text-muted-foreground")}
                 style={bellShaking ? {
                   animation: "bell-shake 0.7s ease-in-out",
-                  filter: unreadCount > 0 ? "drop-shadow(0 0 6px rgba(251,191,36,0.8))" : "none",
+                  filter: unreadCount > 0 ? "drop-shadow(0 0 6px rgba(34,211,238,0.8))" : "none",
                 } : {
-                  filter: unreadCount > 0 ? "drop-shadow(0 0 4px rgba(251,191,36,0.5))" : "none",
+                  filter: unreadCount > 0 ? "drop-shadow(0 0 4px rgba(34,211,238,0.5))" : "none",
                 }}
               />
               <AnimatePresence>
@@ -206,7 +206,7 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
                   <motion.span
                     initial={{ scale: 0 }} animate={{ scale: 1 }} exit={{ scale: 0 }}
                     className="absolute -top-1 -right-1 min-w-[18px] h-[18px] flex items-center justify-center rounded-full text-[10px] font-black text-black"
-                    style={{ background: "linear-gradient(135deg, #fbbf24, #f59e0b)", boxShadow: "0 0 8px rgba(251,191,36,0.6)" }}
+                    style={{ background: "linear-gradient(135deg, #22d3ee, #0ea5e9)", boxShadow: "0 0 8px rgba(34,211,238,0.6)" }}
                   >
                     {unreadCount}
                   </motion.span>

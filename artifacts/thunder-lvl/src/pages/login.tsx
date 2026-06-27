@@ -31,7 +31,7 @@ const fieldVariants = {
 };
 
 const B = "59,130,246";
-const G = "251,191,36";
+const G = "34,211,238";
 
 export function Login() {
   const [, setLocation] = useLocation();
@@ -101,7 +101,7 @@ export function Login() {
           >
             <div className="h-20 w-20 rounded-2xl flex items-center justify-center"
               style={{
-                background: `linear-gradient(135deg, #1d4ed8, #3b82f6 50%, #fbbf24)`,
+                background: `linear-gradient(135deg, #0369a1, #3b82f6 55%, #22d3ee)`,
                 boxShadow: `0 0 40px rgba(${B},0.6), 0 0 80px rgba(${B},0.25), inset 0 1px 0 rgba(255,255,255,0.15)`,
               }}>
               <Zap className="text-white h-10 w-10 drop-shadow-lg" />
@@ -109,7 +109,7 @@ export function Login() {
             {/* Orbit dot */}
             <div className="absolute inset-0 flex items-center justify-center">
               <div className="h-3 w-3 rounded-full"
-                style={{ background: "#fbbf24", animation: "orbit 3s linear infinite", boxShadow: "0 0 8px rgba(251,191,36,0.8)" }} />
+                style={{ background: "#22d3ee", animation: "orbit 3s linear infinite", boxShadow: "0 0 8px rgba(34,211,238,0.8)" }} />
             </div>
           </motion.div>
 
@@ -119,7 +119,7 @@ export function Login() {
             transition={{ delay: 0.2, duration: 0.6 }}
             className="text-4xl font-black tracking-[0.25em] uppercase glitch-text"
             data-text="THUNDER LVL"
-            style={{ color: "#fbbf24", textShadow: `0 0 20px rgba(${G},0.6), 0 0 50px rgba(${G},0.2)` }}
+            style={{ color: "#22d3ee", textShadow: `0 0 20px rgba(${G},0.6), 0 0 50px rgba(${G},0.2)` }}
           >
             THUNDER LVL
           </motion.h1>
@@ -195,7 +195,7 @@ export function Login() {
                   type="submit"
                   className="w-full h-12 text-base font-black uppercase tracking-wider shimmer-btn rounded-xl border-0 hover:scale-[1.02] transition-all duration-200"
                   style={{
-                    background: `linear-gradient(135deg, #1d4ed8 0%, #3b82f6 45%, #fbbf24 100%)`,
+                    background: `linear-gradient(135deg, #0369a1 0%, #3b82f6 50%, #22d3ee 100%)`,
                     boxShadow: loginMutation.isPending ? "none" : `0 0 25px rgba(${B},0.5), 0 0 50px rgba(${B},0.2)`,
                     color: "white",
                   }}

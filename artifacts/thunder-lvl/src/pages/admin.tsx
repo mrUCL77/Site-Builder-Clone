@@ -535,7 +535,25 @@ export function AdminPanel() {
         </TabsContent>
 
         {/* ── Users ── */}
-        <TabsContent value="users">
+        <TabsContent value="users" className="space-y-4">
+          {/* Create Account CTA */}
+          <div className="flex items-center justify-between p-5 rounded-xl"
+            style={{ background: "rgba(34,211,238,0.06)", border: "1px solid rgba(34,211,238,0.2)" }}>
+            <div>
+              <p className="font-black text-white text-sm">➕ إنشاء حساب لعميل جديد</p>
+              <p className="text-xs text-muted-foreground mt-0.5">أنت الوحيد اللي تقدر تضيف عملاء للنظام</p>
+            </div>
+            <Link href="/register">
+              <motion.div
+                whileHover={{ scale: 1.04 }} whileTap={{ scale: 0.97 }}
+                className="px-5 py-2.5 rounded-xl font-black text-sm cursor-pointer text-black"
+                style={{ background: "linear-gradient(135deg, #0369a1, #3b82f6 50%, #22d3ee)", boxShadow: "0 0 20px rgba(59,130,246,0.35)" }}
+              >
+                إنشاء حساب ⚡
+              </motion.div>
+            </Link>
+          </div>
+
           <Card className="bg-card/50 border-white/5 backdrop-blur-sm overflow-hidden">
             {usersLoading ? (
               <div className="p-6 space-y-4">{[1,2,3,4].map(i => <Skeleton key={i} className="h-12 w-full bg-white/5" />)}</div>

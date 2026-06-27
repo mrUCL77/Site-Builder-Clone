@@ -26,7 +26,7 @@ const fieldVariants = {
 };
 
 const B = "59,130,246";
-const G = "251,191,36";
+const G = "34,211,238";
 
 const FIELDS = [
   { name: "username",        label: "اسم المستخدم",           type: "text",     placeholder: "أدخل اسم المستخدم" },
@@ -79,7 +79,7 @@ export function Register() {
             transition={{ type: "spring", stiffness: 200, damping: 18 }}
             className="h-16 w-16 rounded-2xl flex items-center justify-center mb-4"
             style={{
-              background: `linear-gradient(135deg, #1d4ed8, #3b82f6 50%, #fbbf24)`,
+              background: `linear-gradient(135deg, #0369a1, #3b82f6 55%, #22d3ee)`,
               boxShadow: `0 0 40px rgba(${B},0.5), 0 0 80px rgba(${B},0.2)`,
             }}
           >
@@ -87,7 +87,7 @@ export function Register() {
           </motion.div>
           <motion.h1 initial={{ opacity: 0, y: 15 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.15 }}
             className="text-3xl font-black tracking-[0.22em] uppercase"
-            style={{ color: "#fbbf24", textShadow: `0 0 20px rgba(${G},0.5)` }}>
+            style={{ color: "#22d3ee", textShadow: `0 0 20px rgba(${G},0.5)` }}>
             THUNDER LVL
           </motion.h1>
           <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.25 }}
@@ -155,7 +155,7 @@ export function Register() {
                   type="submit"
                   className="w-full h-12 text-base font-black uppercase tracking-wider shimmer-btn rounded-xl border-0 hover:scale-[1.02] transition-all duration-200"
                   style={{
-                    background: `linear-gradient(135deg, #1d4ed8 0%, #3b82f6 45%, #fbbf24 100%)`,
+                    background: `linear-gradient(135deg, #0369a1 0%, #3b82f6 50%, #22d3ee 100%)`,
                     boxShadow: registerMutation.isPending ? "none" : `0 0 25px rgba(${B},0.4)`,
                     color: "white",
                   }}
