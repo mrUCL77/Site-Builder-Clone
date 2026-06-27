@@ -193,7 +193,7 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
               }}
             >
               <Bell
-                className={cn("h-5 w-5", unreadCount > 0 ? "text-amber-400" : "text-muted-foreground")}
+                className={cn("h-5 w-5", unreadCount > 0 ? "text-cyan-400" : "text-muted-foreground")}
                 style={bellShaking ? {
                   animation: "bell-shake 0.7s ease-in-out",
                   filter: unreadCount > 0 ? "drop-shadow(0 0 6px rgba(34,211,238,0.8))" : "none",

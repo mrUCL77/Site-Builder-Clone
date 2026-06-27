@@ -207,7 +207,7 @@ export function NewOrder() {
 
         <div className="lg:col-span-1">
           <div className="sticky top-8 space-y-6">
-            <Card className="bg-card/80 border-primary/20 shadow-[0_0_30px_rgba(124,58,237,0.1)]">
+            <Card className="bg-card/80 border-blue-500/20 shadow-[0_0_30px_rgba(59,130,246,0.12)]">
               <CardContent className="p-6">
                 <h3 className="font-bold text-lg border-b border-white/10 pb-4 mb-4 flex items-center gap-2">
                   <Wallet className="w-5 h-5 text-accent" />

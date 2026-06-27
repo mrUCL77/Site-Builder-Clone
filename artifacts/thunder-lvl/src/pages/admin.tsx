@@ -115,7 +115,7 @@ function AdminChatPanel() {
                   className={cn(
                     "w-full text-right p-3 rounded-xl transition-all",
                     selectedConvId === conv.id
-                      ? "bg-purple-600/20 border border-purple-500/30"
+                      ? "bg-blue-600/20 border border-blue-500/30"
                       : "hover:bg-white/5 border border-transparent"
                   )}
                 >
@@ -187,20 +187,20 @@ function AdminChatPanel() {
                   >
                     <div className={cn(
                       "h-7 w-7 rounded-full flex-shrink-0 flex items-center justify-center text-xs",
-                      msg.isFromBot ? "bg-purple-900/50 text-purple-400" :
-                      msg.isFromAdmin ? "bg-amber-900/50 text-amber-400" :
+                      msg.isFromBot ? "bg-blue-900/50 text-cyan-300" :
+                      msg.isFromAdmin ? "bg-blue-900/50 text-cyan-400" :
                       "bg-blue-900/50 text-blue-400"
                     )}>
                       {msg.isFromBot ? <Bot className="h-4 w-4" /> : msg.isFromAdmin ? "⚡" : <User className="h-4 w-4" />}
                     </div>
                     <div className={cn(
                       "max-w-[70%] rounded-2xl px-3 py-2 text-xs leading-relaxed whitespace-pre-wrap",
-                      msg.isFromBot ? "bg-purple-900/20 border border-purple-500/10 text-white rounded-tr-sm" :
-                      msg.isFromAdmin ? "bg-amber-900/20 border border-amber-500/20 text-amber-100 rounded-tr-sm" :
+                      msg.isFromBot ? "bg-blue-900/20 border border-cyan-500/15 text-white rounded-tr-sm" :
+                      msg.isFromAdmin ? "bg-blue-900/20 border border-blue-500/20 text-blue-100 rounded-tr-sm" :
                       "bg-blue-600/15 border border-blue-500/10 text-white rounded-tl-sm"
                     )}>
-                      {msg.isFromBot && <p className="text-purple-400 font-bold text-[10px] mb-1">🤖 بوت</p>}
-                      {msg.isFromAdmin && <p className="text-amber-400 font-bold text-[10px] mb-1">⚡ أنت (THUNDER LVL)</p>}
+                      {msg.isFromBot && <p className="text-cyan-300 font-bold text-[10px] mb-1">🤖 بوت</p>}
+                      {msg.isFromAdmin && <p className="text-cyan-400 font-bold text-[10px] mb-1">⚡ أنت (THUNDER LVL)</p>}
                       {msg.content}
                     </div>
                   </div>
@@ -218,13 +218,13 @@ function AdminChatPanel() {
                   onKeyDown={e => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); handleReply(); }}}
                   placeholder="اكتب ردك على العميل..."
                   rows={1}
-                  className="flex-1 bg-white/5 border border-white/10 rounded-xl px-3 py-2 text-sm text-white placeholder:text-muted-foreground resize-none outline-none focus:border-amber-500/50 transition-colors"
+                  className="flex-1 bg-white/5 border border-white/10 rounded-xl px-3 py-2 text-sm text-white placeholder:text-muted-foreground resize-none outline-none focus:border-blue-500/50 transition-colors"
                   style={{ minHeight: "36px", maxHeight: "100px" }}
                 />
                 <button
                   onClick={handleReply}
                   disabled={!replyText.trim() || replyMutation.isPending}
-                  className="h-9 w-9 rounded-xl bg-gradient-to-br from-amber-500 to-purple-600 flex items-center justify-center text-white disabled:opacity-40 hover:shadow-[0_0_16px_rgba(245,158,11,0.4)] transition-shadow flex-shrink-0"
+                  className="h-9 w-9 rounded-xl bg-gradient-to-br from-blue-600 to-cyan-400 flex items-center justify-center text-white disabled:opacity-40 hover:shadow-[0_0_16px_rgba(34,211,238,0.4)] transition-shadow flex-shrink-0"
                 >
                   <Send className="h-4 w-4" style={{ transform: "scaleX(-1)" }} />
                 </button>
@@ -337,13 +337,13 @@ export function AdminPanel() {
         <TabsList className="bg-card/50 border border-white/5 h-12 flex-wrap">
           <TabsTrigger value="overview" className="data-[state=active]:bg-primary data-[state=active]:text-white">نظرة عامة</TabsTrigger>
           <TabsTrigger value="orders" className="data-[state=active]:bg-primary data-[state=active]:text-white">الطلبات</TabsTrigger>
-          <TabsTrigger value="payments" className="data-[state=active]:bg-amber-500 data-[state=active]:text-black">
+          <TabsTrigger value="payments" className="data-[state=active]:bg-cyan-500 data-[state=active]:text-black">
             💰 الدفعات
             {stats?.pendingPayments ? (
-              <span className="mr-1.5 bg-amber-500/30 text-amber-300 text-[10px] px-1.5 py-0.5 rounded-full">{stats.pendingPayments}</span>
+              <span className="mr-1.5 bg-cyan-500/30 text-cyan-300 text-[10px] px-1.5 py-0.5 rounded-full">{stats.pendingPayments}</span>
             ) : null}
           </TabsTrigger>
-          <TabsTrigger value="chat" className="data-[state=active]:bg-purple-600 data-[state=active]:text-white">💬 الشات</TabsTrigger>
+          <TabsTrigger value="chat" className="data-[state=active]:bg-blue-600 data-[state=active]:text-white">💬 الشات</TabsTrigger>
           <TabsTrigger value="users" className="data-[state=active]:bg-primary data-[state=active]:text-white">المستخدمين</TabsTrigger>
         </TabsList>
 
@@ -359,7 +359,7 @@ export function AdminPanel() {
                 { label: "إجمالي العوائد", value: `${stats?.totalRevenue?.toFixed(2) || '0.00'} EGP`, icon: DollarSign, color: "text-green-500" },
                 { label: "إجمالي الطلبات", value: stats?.totalOrders || 0, icon: ShoppingBag, color: "text-primary" },
                 { label: "المستخدمين", value: stats?.totalUsers || 0, icon: Users, color: "text-accent" },
-                { label: "طلبات انتظار", value: stats?.pendingOrders || 0, icon: ShieldAlert, color: "text-yellow-500" },
+                { label: "طلبات انتظار", value: stats?.pendingOrders || 0, icon: ShieldAlert, color: "text-cyan-400" },
                 { label: "طلبات جارية", value: stats?.activeOrders || 0, icon: Activity, color: "text-primary" },
                 { label: "مكتملة", value: stats?.completedOrders || 0, icon: CheckCircle2, color: "text-green-500" },
               ].map(({ label, value, icon: Icon, color }) => (

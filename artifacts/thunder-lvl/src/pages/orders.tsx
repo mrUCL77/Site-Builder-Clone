@@ -29,7 +29,7 @@ export function Orders() {
           <h1 className="text-3xl font-black text-white tracking-tight">طلباتي</h1>
           <p className="text-muted-foreground mt-2">تتبع حالة طلبات البوستنج الخاصة بك.</p>
         </div>
-        <Link href="/new-order" className="bg-primary hover:bg-primary/90 text-white px-6 py-2.5 rounded-lg font-bold shadow-[0_0_15px_rgba(124,58,237,0.3)] transition-all">
+        <Link href="/new-order" className="bg-primary hover:bg-primary/90 text-white px-6 py-2.5 rounded-lg font-bold shadow-[0_0_15px_rgba(59,130,246,0.3)] transition-all">
           طلب جديد
         </Link>
       </div>

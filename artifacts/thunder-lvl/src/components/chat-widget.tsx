@@ -63,11 +63,11 @@ export function ChatWidget() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 20, scale: 0.95 }}
             transition={{ type: "spring", damping: 25, stiffness: 300 }}
-            className="w-[340px] h-[500px] flex flex-col bg-[#0d0d1a] border border-purple-500/20 rounded-2xl shadow-[0_0_40px_rgba(139,92,246,0.2)] overflow-hidden"
+            className="w-[340px] h-[500px] flex flex-col bg-[#060c1a] border border-blue-500/20 rounded-2xl shadow-[0_0_40px_rgba(59,130,246,0.2)] overflow-hidden"
           >
             {/* Header */}
-            <div className="flex items-center gap-3 px-4 py-3 bg-gradient-to-l from-purple-900/40 to-amber-900/20 border-b border-white/5">
-              <div className="h-9 w-9 rounded-xl bg-gradient-to-br from-purple-600 to-amber-500 flex items-center justify-center shadow-[0_0_12px_rgba(139,92,246,0.4)]">
+            <div className="flex items-center gap-3 px-4 py-3 bg-gradient-to-l from-blue-900/40 to-cyan-900/20 border-b border-blue-500/10">
+              <div className="h-9 w-9 rounded-xl bg-gradient-to-br from-blue-600 to-cyan-400 flex items-center justify-center shadow-[0_0_12px_rgba(59,130,246,0.4)]">
                 <Bot className="h-5 w-5 text-white" />
               </div>
               <div className="flex-1">
@@ -93,8 +93,8 @@ export function ChatWidget() {
                   animate={{ opacity: 1 }}
                   className="flex flex-col items-center justify-center h-full text-center gap-3"
                 >
-                  <div className="h-16 w-16 rounded-2xl bg-purple-900/30 flex items-center justify-center">
-                    <Bot className="h-8 w-8 text-purple-400" />
+                  <div className="h-16 w-16 rounded-2xl bg-blue-900/30 flex items-center justify-center">
+                    <Bot className="h-8 w-8 text-cyan-400" />
                   </div>
                   <div>
                     <p className="text-white font-bold text-sm">أهلاً! 👋</p>
@@ -120,9 +120,9 @@ export function ChatWidget() {
                     className={cn(
                       "h-7 w-7 rounded-full flex-shrink-0 flex items-center justify-center text-xs font-bold",
                       msg.isFromBot
-                        ? "bg-purple-900/50 text-purple-400"
+                        ? "bg-blue-900/50 text-cyan-400"
                         : msg.isFromAdmin
-                        ? "bg-amber-900/50 text-amber-400"
+                        ? "bg-blue-800/60 text-cyan-300"
                         : "bg-blue-900/50 text-blue-400"
                     )}
                   >
@@ -132,14 +132,14 @@ export function ChatWidget() {
                     className={cn(
                       "max-w-[75%] rounded-2xl px-3 py-2 text-xs leading-relaxed whitespace-pre-wrap",
                       msg.isFromBot
-                        ? "bg-purple-900/30 text-white border border-purple-500/10 rounded-tr-sm"
+                        ? "bg-blue-900/30 text-white border border-cyan-500/15 rounded-tr-sm"
                         : msg.isFromAdmin
-                        ? "bg-amber-900/30 text-amber-100 border border-amber-500/20 rounded-tr-sm"
+                        ? "bg-cyan-900/20 text-cyan-50 border border-cyan-500/20 rounded-tr-sm"
                         : "bg-blue-600/20 text-white border border-blue-500/10 rounded-tl-sm"
                     )}
                   >
                     {msg.isFromAdmin && (
-                      <p className="text-amber-400 font-bold text-[10px] mb-1">⚡ فريق THUNDER LVL</p>
+                      <p className="text-cyan-400 font-bold text-[10px] mb-1">⚡ فريق THUNDER LVL</p>
                     )}
                     {msg.content}
                   </div>
@@ -148,13 +148,13 @@ export function ChatWidget() {
 
               {sendMutation.isPending && (
                 <div className="flex gap-2">
-                  <div className="h-7 w-7 rounded-full bg-purple-900/50 text-purple-400 flex items-center justify-center">
+                  <div className="h-7 w-7 rounded-full bg-blue-900/50 text-cyan-400 flex items-center justify-center">
                     <Bot className="h-4 w-4" />
                   </div>
-                  <div className="bg-purple-900/30 border border-purple-500/10 rounded-2xl rounded-tr-sm px-4 py-3 flex items-center gap-1">
-                    <span className="w-1.5 h-1.5 bg-purple-400 rounded-full animate-bounce [animation-delay:0ms]" />
-                    <span className="w-1.5 h-1.5 bg-purple-400 rounded-full animate-bounce [animation-delay:150ms]" />
-                    <span className="w-1.5 h-1.5 bg-purple-400 rounded-full animate-bounce [animation-delay:300ms]" />
+                  <div className="bg-blue-900/30 border border-cyan-500/15 rounded-2xl rounded-tr-sm px-4 py-3 flex items-center gap-1">
+                    <span className="w-1.5 h-1.5 bg-cyan-400 rounded-full animate-bounce [animation-delay:0ms]" />
+                    <span className="w-1.5 h-1.5 bg-cyan-400 rounded-full animate-bounce [animation-delay:150ms]" />
+                    <span className="w-1.5 h-1.5 bg-cyan-400 rounded-full animate-bounce [animation-delay:300ms]" />
                   </div>
                 </div>
               )}
@@ -163,7 +163,7 @@ export function ChatWidget() {
             </div>
 
             {/* Input */}
-            <div className="p-3 border-t border-white/5 bg-[#0a0a14]">
+            <div className="p-3 border-t border-blue-500/10 bg-[#04080f]">
               <div className="flex gap-2 items-end">
                 <textarea
                   value={input}
@@ -171,13 +171,13 @@ export function ChatWidget() {
                   onKeyDown={handleKeyDown}
                   placeholder="اكتب رسالتك..."
                   rows={1}
-                  className="flex-1 bg-white/5 border border-white/10 rounded-xl px-3 py-2 text-sm text-white placeholder:text-muted-foreground resize-none outline-none focus:border-purple-500/50 transition-colors"
+                  className="flex-1 bg-blue-950/40 border border-blue-500/15 rounded-xl px-3 py-2 text-sm text-white placeholder:text-muted-foreground resize-none outline-none focus:border-blue-500/50 transition-colors"
                   style={{ minHeight: "36px", maxHeight: "80px" }}
                 />
                 <button
                   onClick={handleSend}
                   disabled={!input.trim() || sendMutation.isPending}
-                  className="h-9 w-9 rounded-xl bg-gradient-to-br from-purple-600 to-amber-500 flex items-center justify-center text-white shadow-[0_0_12px_rgba(139,92,246,0.3)] disabled:opacity-40 disabled:cursor-not-allowed hover:shadow-[0_0_20px_rgba(139,92,246,0.5)] transition-shadow flex-shrink-0"
+                  className="h-9 w-9 rounded-xl bg-gradient-to-br from-blue-600 to-cyan-400 flex items-center justify-center text-white shadow-[0_0_12px_rgba(34,211,238,0.3)] disabled:opacity-40 disabled:cursor-not-allowed hover:shadow-[0_0_20px_rgba(34,211,238,0.4)] transition-shadow flex-shrink-0"
                 >
                   {sendMutation.isPending ? (
                     <Loader2 className="h-4 w-4 animate-spin" />
@@ -196,7 +196,7 @@ export function ChatWidget() {
         onClick={() => setIsOpen(!isOpen)}
         whileHover={{ scale: 1.05 }}
         whileTap={{ scale: 0.95 }}
-        className="h-14 w-14 rounded-2xl bg-gradient-to-br from-purple-600 to-amber-500 flex items-center justify-center text-white shadow-[0_0_30px_rgba(139,92,246,0.4)] hover:shadow-[0_0_40px_rgba(139,92,246,0.6)] transition-shadow relative"
+        className="h-14 w-14 rounded-2xl bg-gradient-to-br from-blue-600 to-cyan-400 flex items-center justify-center text-white shadow-[0_0_30px_rgba(59,130,246,0.45)] hover:shadow-[0_0_40px_rgba(34,211,238,0.4)] transition-shadow relative"
       >
         <AnimatePresence mode="wait">
           {isOpen ? (
@@ -212,7 +212,7 @@ export function ChatWidget() {
 
         {/* unread pulse */}
         {!isOpen && (messages as ChatMessage[]).some(m => m.isFromAdmin) && (
-          <span className="absolute -top-1 -right-1 h-3 w-3 bg-amber-400 rounded-full animate-pulse border-2 border-[#08080f]" />
+          <span className="absolute -top-1 -right-1 h-3 w-3 bg-cyan-400 rounded-full animate-pulse border-2 border-[#08080f]" />
         )}
       </motion.button>
     </div>
