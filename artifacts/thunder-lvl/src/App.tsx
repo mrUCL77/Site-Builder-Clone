@@ -67,7 +67,7 @@ function Router() {
     <Switch>
       <Route path="/" component={() => <Redirect to="/dashboard" />} />
       <Route path="/login" component={() => <PublicRoute component={Login} />} />
-      <Route path="/register" component={() => <PublicRoute component={Register} />} />
+      <Route path="/register" component={() => <ProtectedRoute component={Register} adminOnly={true} />} />
       
       <Route path="/dashboard" component={() => <ProtectedRoute component={Dashboard} />} />
       <Route path="/services" component={() => <ProtectedRoute component={Services} />} />

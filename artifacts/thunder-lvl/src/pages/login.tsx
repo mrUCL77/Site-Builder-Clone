@@ -236,15 +236,6 @@ export function Login() {
             </form>
           </Form>
 
-          <motion.div custom={3} variants={fieldVariants} initial="hidden" animate="visible" className="mt-7 text-center text-sm">
-            <p className="text-muted-foreground">
-              ليس لديك حساب؟{" "}
-              <Link href="/register" className="font-black uppercase tracking-wide text-xs hover:opacity-80 transition-opacity"
-                style={{ color: "#fbbf24", textShadow: "0 0 10px rgba(251,191,36,0.4)" }}>
-                سجل الآن
-              </Link>
-            </p>
-          </motion.div>
         </motion.div>
 
         {/* Discord link */}
